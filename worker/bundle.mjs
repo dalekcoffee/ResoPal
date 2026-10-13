@@ -23,7 +23,7 @@ const here = import.meta.dirname;
 const tmp = path.join(here, '.bundle-tmp');
 rmSync(tmp, { recursive: true, force: true });
 execFileSync('npx', ['--yes', 'wrangler@4', 'deploy', '--dry-run', '--outdir', tmp],
-  { cwd: here, stdio: 'inherit' });
+  { cwd: here, stdio: 'inherit', shell: process.platform === 'win32' });   // npx is npx.cmd on Windows
 
 const HEADER = `// resopal-proxy - single-file build of worker/src/*.js.
 //
@@ -38,6 +38,7 @@ const HEADER = `// resopal-proxy - single-file build of worker/src/*.js.
 // Routes:
 //   /  /health                 liveness
 //   /img/<CODE>?w=             palify card art, CORS-enabled, cached at the edge
+//   /img/<CODE>?src=official   official-site art ONLY - 404 if missing, never palify
 //   /official/<CODE>?w=        OPT-IN official-site art; falls back to /img/'s
 //   /deck/<uuid>               palify deck page, RSC flight payload
 //   /profile/<handle>          palify profile page, RSC flight payload
