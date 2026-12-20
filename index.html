@@ -317,6 +317,13 @@
             <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px"><span style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#b0b3ea;padding:3px 6px;border-radius:6px;background:rgba(160,162,220,.14);border:1px solid rgba(160,162,220,.3);margin-right:8px">{{ setCode }}</span>{{ setName }} &mdash; 7 cards a pack: four commons, two uncommons, one hit slot that&rsquo;s always Rare or better.</div>
           </div>
           <div style="display:flex;gap:9px;padding-top:6px">
+            <sc-if value="{{ packSealed }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;gap:6px;align-items:center;margin-right:6px">
+                <sc-for list="{{ setChips }}" as="sc" hint-placeholder-count="2">
+                  <button onClick="{{ sc.go }}" style="{{ sc.style }}">{{ sc.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
             <div style="padding:9px 13px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(150,170,230,.14);text-align:center;white-space:nowrap">
               <div style="font:500 17px/1 'JetBrains Mono',monospace;color:#e8ecfa">{{ packCount }}</div>
               <div style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:#69769c;text-transform:uppercase;margin-top:6px">{{ packsWord }}</div>
@@ -343,12 +350,12 @@
                 </div>
 
                 <div style="{{ packBodyStyle }}">
-                  <img src="assets/pack-bp01.png" alt="Dawn of Palpagos booster pack" draggable="false" style="position:absolute;left:0;top:-83px;width:250px;height:527px;user-select:none;pointer-events:none">
+                  <img src="{{ packArt }}" alt="{{ packAlt }}" draggable="false" style="position:absolute;left:0;top:-83px;width:250px;height:527px;user-select:none;pointer-events:none">
                   <div style="{{ bodyEdgeStyle }}"></div>
                 </div>
 
                 <div style="{{ packTopStyle }}">
-                  <img src="assets/pack-bp01.png" alt="" draggable="false" style="position:absolute;left:0;top:0;width:250px;height:527px;user-select:none;pointer-events:none">
+                  <img src="{{ packArt }}" alt="" draggable="false" style="position:absolute;left:0;top:0;width:250px;height:527px;user-select:none;pointer-events:none">
                   <div style="{{ topShadeStyle }}"></div>
                 </div>
 
@@ -868,7 +875,7 @@ const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
 // the proxy in docs/WORKER.md exists to solve. Point this at the deployed Worker and
 // every deck bakes; leave it empty and only the art committed under data/art/ works.
 // Bump on every commit that changes the site (YYYY.MM.DD.N).
-const SITE_VERSION = '2026.12.20.1';
+const SITE_VERSION = '2026.12.20.2';
 const ART_PROXY = 'https://resopal-proxy.dalek.workers.dev';
 const RARITY_HUE = {C:'#9aa6c8', U:'#a4d4ba', R:'#a3cfd8', RR:'#c2a3e2', SR:'#e3c893', OSR:'#e0b393', SP:'#dfa2ab', SSP:'#e5a8c0'};
 const CACHE_KEY = 'resopal.demo.imgcache.v1';
@@ -876,7 +883,17 @@ const RANK = ['SSS', 'SSP', 'OSR', 'SP', 'SR', 'RR', 'R', 'U', 'C', 'TD', 'TSR',
 // The only booster set that exists so far. Everything set-specific reads through
 // this key - the pool file, the weights entry, the label - so BP02 is a data drop
 // (tools/fetch-pool.mjs + a weights entry), not an edit to this file.
-const SET = 'BP01';
+const SET = 'BP01';   // the default set; the ripper's own choice lives in state.set
+// Each rippable set: its label until the weights file loads, and its pack art.
+// A new set is a line here + assets/pack-<set>.png + the data files above.
+const SETS = {
+  BP01: { name: 'Dawn of Palpagos', pack: 'assets/pack-bp01.png' },
+  BP02: { name: 'Legends Awaken', pack: 'assets/pack-bp02.png' }
+};
+const startSet = () => {
+  try { const q = new URLSearchParams(location.search).get('set'); if (q && SETS[q.toUpperCase()]) return q.toUpperCase(); } catch (e) {}
+  return SET;
+};
 const STACK_RAREST_FIRST = true;   // see rows(): index 0 is one fixed end of the stack
 // The picker's cap. Bound by the SHEET, not the deck: composeAtlas throws past a
 // 10x7 grid, so the card finder stops adding there rather than letting a hand-bake
@@ -912,7 +929,7 @@ class Component extends DCLogic {
     step: 0, variants: {}, soulSkipped: false, soulCode: 'SOUL-001', soulCount: 10, soulList: SOULS,
     backSrc: 'assets/DefaultBack.png', backCustom: false, zoom: 1, rot: 0, ox: 0, oy: 0,
     deckLabel: 'Kindling Rush', soulOwnBack: false, failNext: false,
-    mode: 'deck', packStage: 'sealed', tear: 0, pack: [], revealIdx: 0, flipped: false, setName: WEIGHTS.name,
+    mode: 'deck', packStage: 'sealed', tear: 0, pack: [], revealIdx: 0, flipped: false, set: startSet(), setName: (SETS[startSet()] || SETS[SET]).name,
     celebrate: null, packCount: 0, binder: [], discarded: {}, fromPulls: false,
     cardDX: 0, cardOut: 0, cardDrag: false, snap: false, hold: false, celId: null,
     batch: 1, packsLeft: 1, tearDir: 1, torn: false, tearDrag: false, lifting: false, dragging: false, dropHot: false,
@@ -973,9 +990,29 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize);
     document.addEventListener('dragstart', this.noDrag);
     document.addEventListener('error', this.imgFail, true);
+    this.loadSet(this.state.set);
+  }
+
+  // Switching set discards the unopened pack and the pull queue - they were rolled
+  // from the other set's pool - and starts a fresh sealed pack. Only offered while
+  // a pack is sealed, so it can never yank a pack out of a reveal in progress.
+  curSet = SET;   // which set the in-flight fetches belong to; loadSet() moves it
+  pickSet = (key) => {
+    if (!SETS[key] || key === this.state.set || this.state.packStage !== 'sealed') return;
+    this.setState({ set: key, setName: SETS[key].name, pack: [], tear: 0, torn: false, lifting: false, revealIdx: 0, celebrate: null });
+    this.loadSet(key);
+  };
+
+  // Everything set-specific, in one place: weights, pool, the pull queue. Called at
+  // mount and whenever the player picks the other set. A response that lands after
+  // the player has moved on is dropped (curSet check), so a slow BP01 fetch can
+  // never overwrite BP02's pool.
+  loadSet(key) {
+    this.curSet = key;
+    this.weights = null; this.packQueue = []; this.filling = false; this.serverDown = false;
     fetch('data/pack-weights.json').then(r => r.json()).then(j => {
-      const set = j && j.sets && j.sets[SET];
-      if (!set) return;
+      const set = j && j.sets && j.sets[key];
+      if (!set || this.curSet !== key) return;
       const g = (j.globalBonus && j.globalBonus.value) || 1, pb = set.perPackBonus || {};
       const hit = {};
       // R is the hit slot's floor, so it is deliberately not scaled - raising the
@@ -983,15 +1020,15 @@ class Component extends DCLogic {
       // as worker/src/roll.js; both read this one file.
       Object.keys(set.hitSlot).forEach(k => { hit[k] = set.hitSlot[k] * (k === 'R' ? 1 : (pb[k] || 1) * g); });
       this.rank = j.rank || RANK;
-      this.weights = { slots: set.slots.map(s => ({ rarity: s.rarity, count: s.count })), hitSlot: hit, glow: (j.celebrate || {}).glow || WEIGHTS.glow, big: (j.celebrate || {}).big || WEIGHTS.big, name: set.name || WEIGHTS.name };
-      this.setState({ setName: set.name || WEIGHTS.name });
+      this.weights = { slots: set.slots.map(s => ({ rarity: s.rarity, count: s.count })), hitSlot: hit, glow: (j.celebrate || {}).glow || WEIGHTS.glow, big: (j.celebrate || {}).big || WEIGHTS.big, name: set.name || SETS[key].name };
+      this.setState({ setName: set.name || SETS[key].name });
     }).catch(() => {});
 
     // The real catalogue, replacing the demo deck as the thing the ripper pulls
     // from. Committed rather than fetched from Palify, who ask that responses be
     // cached - a player ripping packs makes zero Palify metadata requests.
-    fetch('data/pool-' + SET.toLowerCase() + '.json').then(r => r.json()).then(j => {
-      if (!j || !j.byRarity) return;
+    fetch('data/pool-' + key.toLowerCase() + '.json').then(r => r.json()).then(j => {
+      if (!j || !j.byRarity || this.curSet !== key) return;
       Object.keys(POOL).forEach(k => delete POOL[k]);
       Object.keys(j.byRarity).forEach(rarity => {
         POOL[rarity] = j.byRarity[rarity].map(e => {
@@ -1018,9 +1055,11 @@ class Component extends DCLogic {
     if (this.filling || this.packQueue && this.packQueue.length >= want) return;
     this.filling = true;
     const n = want - ((this.packQueue || []).length);
-    fetch(ART_PROXY + '/api/pull?set=' + SET + '&packs=' + n)
+    const key = this.curSet || SET;
+    fetch(ART_PROXY + '/api/pull?set=' + key + '&packs=' + n)
       .then(r => (r.ok ? r.json() : Promise.reject(new Error('pull ' + r.status))))
       .then(j => {
+        if (this.curSet !== key) return;   // the player switched sets mid-fetch
         const packs = {};
         (j.pulls || []).forEach(c => (packs[c.pack] = packs[c.pack] || []).push(c));
         this.packQueue = (this.packQueue || []).concat(Object.keys(packs).map(k => packs[k].map(c => {
@@ -1029,7 +1068,7 @@ class Component extends DCLogic {
         })));
         this.filling = false;
       })
-      .catch(() => { this.filling = false; this.serverDown = true; });
+      .catch(() => { if (this.curSet !== key) return; this.filling = false; this.serverDown = true; });
   }
   // Blocks the browser's own mousedown behaviour so a drag on the pack or on a
   // card is a drag and nothing else. preventDefault stops a fresh selection from
@@ -1830,8 +1869,17 @@ class Component extends DCLogic {
       })),
       packCount: s.packCount,
       packsWord: s.packCount === 1 ? 'pack' : 'packs',
-      setCode: SET,
-      setName: s.setName || WEIGHTS.name,
+      setCode: s.set,
+      setName: s.setName || SETS[s.set].name,
+      packArt: SETS[s.set].pack,
+      packAlt: SETS[s.set].name + ' booster pack',
+      setChips: Object.keys(SETS).map(k => ({
+        label: k,
+        go: () => this.pickSet(k),
+        style: 'padding:8px 12px;border-radius:10px;cursor:pointer;transition:all .15s;font:600 12px/1 \'JetBrains Mono\',monospace;letter-spacing:.06em;' + (s.set === k
+          ? 'background:rgba(160,162,220,.26);border:1px solid rgba(160,162,220,.6);color:#e8ecfa'
+          : 'background:rgba(255,255,255,.035);border:1px solid rgba(150,170,230,.14);color:#8e9ac0')
+      })),
       binderCount: s.binder.length,
       hasBinder: s.binder.length > 0,
       binderLabel: s.binder.length + ' cards from ' + s.packCount + (s.packCount === 1 ? ' pack' : ' packs'),
