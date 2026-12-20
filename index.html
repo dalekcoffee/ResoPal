@@ -122,7 +122,8 @@
     <div style="display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center;margin-bottom:26px">
       <div>
         <h1 style="margin:0;font:400 62px/1.04 'Newsreader',serif;letter-spacing:-.015em;text-wrap:pretty">Paste a deck.<br>Play it <span style="position:relative;color:#a3cfd8">in&nbsp;Resonite<span style="position:absolute;left:0;right:0;bottom:2px;height:5px;border-radius:4px;background:#e3c893"></span></span>.</h1>
-        <p style="margin:26px 0 0;max-width:460px;font:400 17px/1.62 'Figtree',sans-serif;color:#9aa6c8;text-wrap:pretty">Any Palify deck, public or private, becomes a real deck you can shuffle and search in-world.</p>
+        <div style="margin-top:12px;font:500 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#69769c">v{{ siteVersion }}</div>
+        <p style="margin:14px 0 0;max-width:460px;font:400 17px/1.62 'Figtree',sans-serif;color:#9aa6c8;text-wrap:pretty">Any Palify deck, public or private, becomes a real deck you can shuffle and search in-world.</p>
       </div>
 
       <div style="position:relative;height:420px">
@@ -866,6 +867,8 @@ const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
 // only come from an origin that sends CORS headers. Palify sends none, which is what
 // the proxy in docs/WORKER.md exists to solve. Point this at the deployed Worker and
 // every deck bakes; leave it empty and only the art committed under data/art/ works.
+// Bump on every commit that changes the site (YYYY.MM.DD.N).
+const SITE_VERSION = '2026.12.20.1';
 const ART_PROXY = 'https://resopal-proxy.dalek.workers.dev';
 const RARITY_HUE = {C:'#9aa6c8', U:'#a4d4ba', R:'#a3cfd8', RR:'#c2a3e2', SR:'#e3c893', OSR:'#e0b393', SP:'#dfa2ab', SSP:'#e5a8c0'};
 const CACHE_KEY = 'resopal.demo.imgcache.v1';
@@ -913,7 +916,7 @@ class Component extends DCLogic {
     celebrate: null, packCount: 0, binder: [], discarded: {}, fromPulls: false,
     cardDX: 0, cardOut: 0, cardDrag: false, snap: false, hold: false, celId: null,
     batch: 1, packsLeft: 1, tearDir: 1, torn: false, tearDrag: false, lifting: false, dragging: false, dropHot: false,
-    gen: null, ready: false, copied: null, cachedCount: 0, genKind: 'package', notice: null, deck: null,
+    gen: null, ready: false, copied: null, cachedCount: 0, genKind: 'package', pendingSave: 0, notice: null, deck: null,
     busy: null, profile: null, deckSource: null, importError: null, unknown: [], cardQ: '',
     picks: [], fromCards: false, staleExport: false,
     sizeMain: null, sizeSoul: null, outSize: 0,
@@ -1637,12 +1640,15 @@ class Component extends DCLogic {
 
   saveOut() {
     if (!this.out) return;
-    // Two packages are two downloads, and browsers drop the second when both land in
-    // the same tick - so anything after the first is spaced out.
-    this.out.files.forEach((f, i) => {
-      if (i === 0) this.save(f.blob, f.name);
-      else this.dlT = setTimeout(() => this.save(f.blob, f.name), 600 * i);
-    });
+    // Two packages are two downloads, and browsers keep only one when they are fired
+    // back to back from script. So each call delivers ONE file; the next comes from the
+    // user's next click. One-file outputs always re-save file 0.
+    const files = this.out.files;
+    let n = this.out.next || 0;
+    if (n >= files.length) n = 0;
+    this.save(files[n].blob, files[n].name);
+    this.out.next = files.length > 1 ? n + 1 : 0;
+    this.setState({ pendingSave: files.length > 1 ? Math.max(0, files.length - this.out.next) : 0 });
   }
 
   async startGen(kind) {
@@ -1655,7 +1661,7 @@ class Component extends DCLogic {
     if (st.ready && st.genKind === kind && this.out && this.out.kind === kind && this.outSig === sig)
       return this.saveOut();
 
-    this.setState({ genKind: kind, ready: false, staleExport: false, gen: { pct: 2, failed: false } });
+    this.setState({ genKind: kind, pendingSave: 0, ready: false, staleExport: false, gen: { pct: 2, failed: false } });
     this.out = null;
     this.outSig = null;
     const slug = (st.deckLabel || 'deck').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'deck';
@@ -2187,8 +2193,9 @@ class Component extends DCLogic {
       soulBtnLabel: s.ready && s.genKind === 'soul' ? 'Download \u2193' : s.gen && !s.gen.failed && s.genKind === 'soul' ? 'Building\u2026' : 'Generate',
       soulBtnStyle: btn('rgba(194,163,226,.18)', '#e2d4f5', 'rgba(194,163,226,.5)'),
       generateSoul: () => this.startGen('soul'),
+      siteVersion: SITE_VERSION,
       generateBoth: () => this.startGen('both'),
-      bothBtnLabel: s.ready && s.genKind === 'both' ? 'Download both \u2193' : s.gen && !s.gen.failed && s.genKind === 'both' ? 'Building\u2026' : 'Generate and download both',
+      bothBtnLabel: s.ready && s.genKind === 'both' ? (s.pendingSave > 0 ? 'Download soul deck \u2193' : 'Download both again \u2193') : s.gen && !s.gen.failed && s.genKind === 'both' ? 'Building\u2026' : 'Generate and download both',
       bothBtnStyle: 'width:100%;margin-top:11px;padding:15px;border-radius:16px;border:0;cursor:pointer;transition:all .15s;white-space:nowrap;' + (s.ready && s.genKind === 'both'
         ? "background:#a9dcc2;color:#08251a;font:600 14.5px/1 'Figtree',sans-serif"
         : "background:#a9abee;color:#1a2038;font:600 14.5px/1 'Figtree',sans-serif"),
@@ -2237,7 +2244,7 @@ class Component extends DCLogic {
       barIconBg: failed ? 'rgba(216,162,171,.14)' : s.ready ? 'rgba(164,212,186,.14)' : 'rgba(160,162,220,.14)',
       barIcon: failed ? '429' : s.ready ? '\u2713' : Math.min(99, Math.round(pct)) + '',
       barTitle: failed ? (s.genError || 'Palify is rate-limiting us') : s.ready ? (s.genKind === 'sheet' ? 'Card sheet ready' : s.genKind === 'back' ? 'Card back ready' : s.genKind === 'soul' ? 'Soul deck ready' : s.genKind === 'both' ? 'Both decks ready' : 'Deck ready') : ['Reading the deck', 'Fetching card images', 'Composing the sheet', 'Packing the deck'][phase],
-      barDetail: failed ? 'The export could not be built'  : s.ready ? (s.genKind === 'soul' ? slug + '-Soul.resonitepackage' + (s.sizeSoul ? ' \u00b7 ' + s.sizeSoul : '') : s.genKind === 'sheet' ? 'front.webp \u00b7 8192\u00b2' : s.genKind === 'back' ? 'back.webp \u00b7 1024\u00d71463' : s.genKind === 'both' ? 'main + soul \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '') : slug + '.resonitepackage \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : phase === 1 ? imgDone + ' of ' + imgTotal + ' card images' : phase === 2 ? '8192 \u00d7 8192 \u00b7 10 \u00d7 7 grid' : phase === 3 ? 'patching template, trimming to ' + total + ' cards' : 'palify.org',
+      barDetail: failed ? 'The export could not be built'  : s.ready ? (s.genKind === 'soul' ? slug + '-Soul.resonitepackage' + (s.sizeSoul ? ' \u00b7 ' + s.sizeSoul : '') : s.genKind === 'sheet' ? 'front.webp \u00b7 8192\u00b2' : s.genKind === 'back' ? 'back.webp \u00b7 1024\u00d71463' : s.genKind === 'both' ? (s.pendingSave > 0 ? 'main deck downloaded \u00b7 click again for the soul deck' : 'main + soul \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : slug + '.resonitepackage \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : phase === 1 ? imgDone + ' of ' + imgTotal + ' card images' : phase === 2 ? '8192 \u00d7 8192 \u00b7 10 \u00d7 7 grid' : phase === 3 ? 'patching template, trimming to ' + total + ' cards' : 'palify.org',
       barNote: failed ? 'We back off rather than hammer their servers. Wait a minute and retry \u2014 or skip the network entirely and drop your Palify export file in.' : s.ready ? 'Drag the file into Resonite. Both credits travel inside the deck object.' : cached ? 'Deliberately slow \u2014 we fetch a few at a time to be kind to Palify. ' + cached + ' already cached from today, so those are free.' : 'Deliberately slow \u2014 we fetch a few images at a time to be kind to Palify\u2019s servers.',
       barActions: failed
         ? [
