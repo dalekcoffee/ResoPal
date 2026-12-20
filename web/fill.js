@@ -157,6 +157,50 @@ function writeCard(doc, buffer, i, { code, front, back }) {
 }
 
 /**
+ * Resonite's AI-content policy (see AI-DISCLOSURE.md in the Resonite Knowledge Library):
+ * every package that AI made or touched carries ONE `AI_GeneratedContent` component on
+ * the ROOT slot, `Source` = CatGPT. TagScope/UsageDetails stay at their defaults
+ * (absent from the serialized component). A deck without it is silently mislabelled
+ * in-game, so fillDeck asserts it rather than trusting this function.
+ */
+export const AI_TAG_CLASSPATH = '[FrooxEngine]FrooxEngine.AI_GeneratedContent';
+export const AI_SOURCE = 'CatGPT';
+
+const ID_RE = /^([0-9a-f]{8})-0000-0000-0000-000000000000$/;
+function maxIdPrefix(v) {
+  if (typeof v === 'string') { const m = ID_RE.exec(v); return m ? parseInt(m[1], 16) : -1; }
+  if (!v || typeof v !== 'object') return -1;
+  let max = -1;
+  for (const x of Array.isArray(v) ? v : Object.values(v)) max = Math.max(max, maxIdPrefix(x));
+  return max;
+}
+
+function addAiTag(doc) {
+  const root = doc.Object;
+  let ti = doc.Types.indexOf(AI_TAG_CLASSPATH);
+  if (ti < 0) ti = doc.Types.push(AI_TAG_CLASSPATH) - 1;
+  const comps = root.Components.Data;
+  if (!comps.some(c => num(c.Type) === ti)) {
+    // Scan the WHOLE document (Object, Assets, ...) so a minted ID can never collide.
+    let next = maxIdPrefix(doc) + 1;
+    const nextId = () => `${(next++).toString(16).padStart(8, '0')}-0000-0000-0000-000000000000`;
+    comps.push({
+      Type: new Int32(ti),
+      Data: {
+        ID: nextId(),
+        'persistent-ID': nextId(),
+        UpdateOrder: { ID: nextId(), Data: new Int32(0) },
+        Enabled: { ID: nextId(), Data: true },
+        Source: { ID: nextId(), Data: AI_SOURCE },
+      },
+    });
+  }
+  const tags = comps.filter(c => num(c.Type) === ti);
+  if (tags.length !== 1 || tags[0].Data.Source?.Data !== AI_SOURCE) throw new Error(
+    `root slot must carry exactly one AI_GeneratedContent with Source "${AI_SOURCE}", found ${tags.length}`);
+}
+
+/**
  * template : ArrayBuffer of the v1.0 deck template (data/template.resonitepackage)
  * codes    : card codes in deck order, one entry per physical card
  * Returns a Blob of the finished package.
@@ -228,6 +272,9 @@ export async function fillDeck(template, { codes, proxy = DEFAULT_PROXY, name, l
 
   verifyCredits(doc);
   log(`  /credits verified: ${DECK_CREDITS.length} slots`);
+
+  addAiTag(doc);
+  log(`  AI tag: root carries AI_GeneratedContent, Source ${AI_SOURCE}`);
 
   // ── write ──────────────────────────────────────────────────────────────────
   const newFrdt = await docToFrdt(doc);
