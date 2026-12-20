@@ -1,0 +1,1525 @@
+{
+  "$comment": "Pull pool for BP02, snapshotted from Palify. Regenerate with tools/fetch-pool.mjs - never hand-edit card codes.",
+  "set": "BP02",
+  "name": "Booster Pack “Legends Awaken”",
+  "source": "https://palify.org/api/cards?set=BP02",
+  "fetched": "2026-12-20",
+  "cards": 101,
+  "landscape": [
+    "BP02-015",
+    "BP02-016",
+    "BP02-017",
+    "BP02-039",
+    "BP02-040",
+    "BP02-041",
+    "BP02-042",
+    "BP02-063",
+    "BP02-064",
+    "BP02-065",
+    "BP02-066",
+    "BP02-067",
+    "BP02-087",
+    "BP02-088",
+    "BP02-089",
+    "BP02-090"
+  ],
+  "byRarity": {
+    "RR": [
+      {
+        "code": "BP02-001",
+        "base": "BP02-001",
+        "variant": false
+      },
+      {
+        "code": "BP02-002",
+        "base": "BP02-002",
+        "variant": false
+      },
+      {
+        "code": "BP02-003",
+        "base": "BP02-003",
+        "variant": false
+      },
+      {
+        "code": "BP02-025",
+        "base": "BP02-025",
+        "variant": false
+      },
+      {
+        "code": "BP02-046",
+        "base": "BP02-046",
+        "variant": false
+      },
+      {
+        "code": "BP02-049",
+        "base": "BP02-049",
+        "variant": false
+      },
+      {
+        "code": "BP02-050",
+        "base": "BP02-050",
+        "variant": false
+      },
+      {
+        "code": "BP02-071",
+        "base": "BP02-071",
+        "variant": false
+      },
+      {
+        "code": "BP02-073",
+        "base": "BP02-073",
+        "variant": false
+      },
+      {
+        "code": "BP02-074",
+        "base": "BP02-074",
+        "variant": false
+      },
+      {
+        "code": "BP02-094",
+        "base": "BP02-094",
+        "variant": false
+      },
+      {
+        "code": "BP02-097",
+        "base": "BP02-097",
+        "variant": false
+      }
+    ],
+    "OSR": [
+      {
+        "code": "BP02-001OSR",
+        "base": "BP02-001",
+        "variant": true
+      },
+      {
+        "code": "BP02-002OSR",
+        "base": "BP02-002",
+        "variant": true
+      },
+      {
+        "code": "BP02-003OSR",
+        "base": "BP02-003",
+        "variant": true
+      },
+      {
+        "code": "BP02-022OSR",
+        "base": "BP02-022",
+        "variant": true
+      },
+      {
+        "code": "BP02-025OSR",
+        "base": "BP02-025",
+        "variant": true
+      },
+      {
+        "code": "BP02-026OSR",
+        "base": "BP02-026",
+        "variant": true
+      },
+      {
+        "code": "BP02-027OSR",
+        "base": "BP02-027",
+        "variant": true
+      },
+      {
+        "code": "BP02-046OSR",
+        "base": "BP02-046",
+        "variant": true
+      },
+      {
+        "code": "BP02-049OSR",
+        "base": "BP02-049",
+        "variant": true
+      },
+      {
+        "code": "BP02-050OSR",
+        "base": "BP02-050",
+        "variant": true
+      },
+      {
+        "code": "BP02-051OSR",
+        "base": "BP02-051",
+        "variant": true
+      },
+      {
+        "code": "BP02-071OSR",
+        "base": "BP02-071",
+        "variant": true
+      },
+      {
+        "code": "BP02-073OSR",
+        "base": "BP02-073",
+        "variant": true
+      },
+      {
+        "code": "BP02-074OSR",
+        "base": "BP02-074",
+        "variant": true
+      },
+      {
+        "code": "BP02-094OSR",
+        "base": "BP02-094",
+        "variant": true
+      },
+      {
+        "code": "BP02-097OSR",
+        "base": "BP02-097",
+        "variant": true
+      }
+    ],
+    "SSP": [
+      {
+        "code": "BP02-001SSP",
+        "base": "BP02-001",
+        "variant": true
+      },
+      {
+        "code": "BP02-025SSP",
+        "base": "BP02-025",
+        "variant": true
+      },
+      {
+        "code": "BP02-049SSP",
+        "base": "BP02-049",
+        "variant": true
+      },
+      {
+        "code": "BP02-073SSP",
+        "base": "BP02-073",
+        "variant": true
+      },
+      {
+        "code": "BP02-097SSP",
+        "base": "BP02-097",
+        "variant": true
+      }
+    ],
+    "SP": [
+      {
+        "code": "BP02-002SP",
+        "base": "BP02-002",
+        "variant": true
+      },
+      {
+        "code": "BP02-003SP",
+        "base": "BP02-003",
+        "variant": true
+      },
+      {
+        "code": "BP02-004SP",
+        "base": "BP02-004",
+        "variant": true
+      },
+      {
+        "code": "BP02-022SP",
+        "base": "BP02-022",
+        "variant": true
+      },
+      {
+        "code": "BP02-026SP",
+        "base": "BP02-026",
+        "variant": true
+      },
+      {
+        "code": "BP02-027SP",
+        "base": "BP02-027",
+        "variant": true
+      },
+      {
+        "code": "BP02-046SP",
+        "base": "BP02-046",
+        "variant": true
+      },
+      {
+        "code": "BP02-050SP",
+        "base": "BP02-050",
+        "variant": true
+      },
+      {
+        "code": "BP02-051SP",
+        "base": "BP02-051",
+        "variant": true
+      },
+      {
+        "code": "BP02-071SP",
+        "base": "BP02-071",
+        "variant": true
+      },
+      {
+        "code": "BP02-074SP",
+        "base": "BP02-074",
+        "variant": true
+      },
+      {
+        "code": "BP02-075SP",
+        "base": "BP02-075",
+        "variant": true
+      },
+      {
+        "code": "BP02-094SP",
+        "base": "BP02-094",
+        "variant": true
+      }
+    ],
+    "R": [
+      {
+        "code": "BP02-004",
+        "base": "BP02-004",
+        "variant": false
+      },
+      {
+        "code": "BP02-005",
+        "base": "BP02-005",
+        "variant": false
+      },
+      {
+        "code": "BP02-006",
+        "base": "BP02-006",
+        "variant": false
+      },
+      {
+        "code": "BP02-018",
+        "base": "BP02-018",
+        "variant": false
+      },
+      {
+        "code": "BP02-022",
+        "base": "BP02-022",
+        "variant": false
+      },
+      {
+        "code": "BP02-023",
+        "base": "BP02-023",
+        "variant": false
+      },
+      {
+        "code": "BP02-026",
+        "base": "BP02-026",
+        "variant": false
+      },
+      {
+        "code": "BP02-027",
+        "base": "BP02-027",
+        "variant": false
+      },
+      {
+        "code": "BP02-028",
+        "base": "BP02-028",
+        "variant": false
+      },
+      {
+        "code": "BP02-039",
+        "base": "BP02-039",
+        "variant": false
+      },
+      {
+        "code": "BP02-043",
+        "base": "BP02-043",
+        "variant": false
+      },
+      {
+        "code": "BP02-047",
+        "base": "BP02-047",
+        "variant": false
+      },
+      {
+        "code": "BP02-051",
+        "base": "BP02-051",
+        "variant": false
+      },
+      {
+        "code": "BP02-052",
+        "base": "BP02-052",
+        "variant": false
+      },
+      {
+        "code": "BP02-053",
+        "base": "BP02-053",
+        "variant": false
+      },
+      {
+        "code": "BP02-054",
+        "base": "BP02-054",
+        "variant": false
+      },
+      {
+        "code": "BP02-063",
+        "base": "BP02-063",
+        "variant": false
+      },
+      {
+        "code": "BP02-068",
+        "base": "BP02-068",
+        "variant": false
+      },
+      {
+        "code": "BP02-075",
+        "base": "BP02-075",
+        "variant": false
+      },
+      {
+        "code": "BP02-076",
+        "base": "BP02-076",
+        "variant": false
+      },
+      {
+        "code": "BP02-077",
+        "base": "BP02-077",
+        "variant": false
+      },
+      {
+        "code": "BP02-078",
+        "base": "BP02-078",
+        "variant": false
+      },
+      {
+        "code": "BP02-087",
+        "base": "BP02-087",
+        "variant": false
+      },
+      {
+        "code": "BP02-095",
+        "base": "BP02-095",
+        "variant": false
+      }
+    ],
+    "SR": [
+      {
+        "code": "BP02-004SR",
+        "base": "BP02-004",
+        "variant": true
+      },
+      {
+        "code": "BP02-005SR",
+        "base": "BP02-005",
+        "variant": true
+      },
+      {
+        "code": "BP02-006SR",
+        "base": "BP02-006",
+        "variant": true
+      },
+      {
+        "code": "BP02-007SR",
+        "base": "BP02-007",
+        "variant": true
+      },
+      {
+        "code": "BP02-008SR",
+        "base": "BP02-008",
+        "variant": true
+      },
+      {
+        "code": "BP02-018SR",
+        "base": "BP02-018",
+        "variant": true
+      },
+      {
+        "code": "BP02-023SR",
+        "base": "BP02-023",
+        "variant": true
+      },
+      {
+        "code": "BP02-028SR",
+        "base": "BP02-028",
+        "variant": true
+      },
+      {
+        "code": "BP02-033SR",
+        "base": "BP02-033",
+        "variant": true
+      },
+      {
+        "code": "BP02-034SR",
+        "base": "BP02-034",
+        "variant": true
+      },
+      {
+        "code": "BP02-039SR",
+        "base": "BP02-039",
+        "variant": true
+      },
+      {
+        "code": "BP02-043SR",
+        "base": "BP02-043",
+        "variant": true
+      },
+      {
+        "code": "BP02-047SR",
+        "base": "BP02-047",
+        "variant": true
+      },
+      {
+        "code": "BP02-052SR",
+        "base": "BP02-052",
+        "variant": true
+      },
+      {
+        "code": "BP02-053SR",
+        "base": "BP02-053",
+        "variant": true
+      },
+      {
+        "code": "BP02-054SR",
+        "base": "BP02-054",
+        "variant": true
+      },
+      {
+        "code": "BP02-055SR",
+        "base": "BP02-055",
+        "variant": true
+      },
+      {
+        "code": "BP02-056SR",
+        "base": "BP02-056",
+        "variant": true
+      },
+      {
+        "code": "BP02-063SR",
+        "base": "BP02-063",
+        "variant": true
+      },
+      {
+        "code": "BP02-068SR",
+        "base": "BP02-068",
+        "variant": true
+      },
+      {
+        "code": "BP02-075SR",
+        "base": "BP02-075",
+        "variant": true
+      },
+      {
+        "code": "BP02-076SR",
+        "base": "BP02-076",
+        "variant": true
+      },
+      {
+        "code": "BP02-077SR",
+        "base": "BP02-077",
+        "variant": true
+      },
+      {
+        "code": "BP02-078SR",
+        "base": "BP02-078",
+        "variant": true
+      },
+      {
+        "code": "BP02-079SR",
+        "base": "BP02-079",
+        "variant": true
+      },
+      {
+        "code": "BP02-082SR",
+        "base": "BP02-082",
+        "variant": true
+      },
+      {
+        "code": "BP02-083SR",
+        "base": "BP02-083",
+        "variant": true
+      },
+      {
+        "code": "BP02-087SR",
+        "base": "BP02-087",
+        "variant": true
+      },
+      {
+        "code": "BP02-095SR",
+        "base": "BP02-095",
+        "variant": true
+      },
+      {
+        "code": "BP02-100SR",
+        "base": "BP02-100",
+        "variant": true
+      }
+    ],
+    "U": [
+      {
+        "code": "BP02-007",
+        "base": "BP02-007",
+        "variant": false
+      },
+      {
+        "code": "BP02-008",
+        "base": "BP02-008",
+        "variant": false
+      },
+      {
+        "code": "BP02-009",
+        "base": "BP02-009",
+        "variant": false
+      },
+      {
+        "code": "BP02-010",
+        "base": "BP02-010",
+        "variant": false
+      },
+      {
+        "code": "BP02-015",
+        "base": "BP02-015",
+        "variant": false
+      },
+      {
+        "code": "BP02-016",
+        "base": "BP02-016",
+        "variant": false
+      },
+      {
+        "code": "BP02-019",
+        "base": "BP02-019",
+        "variant": false
+      },
+      {
+        "code": "BP02-029",
+        "base": "BP02-029",
+        "variant": false
+      },
+      {
+        "code": "BP02-030",
+        "base": "BP02-030",
+        "variant": false
+      },
+      {
+        "code": "BP02-031",
+        "base": "BP02-031",
+        "variant": false
+      },
+      {
+        "code": "BP02-032",
+        "base": "BP02-032",
+        "variant": false
+      },
+      {
+        "code": "BP02-040",
+        "base": "BP02-040",
+        "variant": false
+      },
+      {
+        "code": "BP02-041",
+        "base": "BP02-041",
+        "variant": false
+      },
+      {
+        "code": "BP02-044",
+        "base": "BP02-044",
+        "variant": false
+      },
+      {
+        "code": "BP02-045",
+        "base": "BP02-045",
+        "variant": false
+      },
+      {
+        "code": "BP02-055",
+        "base": "BP02-055",
+        "variant": false
+      },
+      {
+        "code": "BP02-056",
+        "base": "BP02-056",
+        "variant": false
+      },
+      {
+        "code": "BP02-057",
+        "base": "BP02-057",
+        "variant": false
+      },
+      {
+        "code": "BP02-058",
+        "base": "BP02-058",
+        "variant": false
+      },
+      {
+        "code": "BP02-064",
+        "base": "BP02-064",
+        "variant": false
+      },
+      {
+        "code": "BP02-065",
+        "base": "BP02-065",
+        "variant": false
+      },
+      {
+        "code": "BP02-072",
+        "base": "BP02-072",
+        "variant": false
+      },
+      {
+        "code": "BP02-079",
+        "base": "BP02-079",
+        "variant": false
+      },
+      {
+        "code": "BP02-080",
+        "base": "BP02-080",
+        "variant": false
+      },
+      {
+        "code": "BP02-081",
+        "base": "BP02-081",
+        "variant": false
+      },
+      {
+        "code": "BP02-088",
+        "base": "BP02-088",
+        "variant": false
+      },
+      {
+        "code": "BP02-091",
+        "base": "BP02-091",
+        "variant": false
+      },
+      {
+        "code": "BP02-092",
+        "base": "BP02-092",
+        "variant": false
+      },
+      {
+        "code": "BP02-093",
+        "base": "BP02-093",
+        "variant": false
+      },
+      {
+        "code": "BP02-098",
+        "base": "BP02-098",
+        "variant": false
+      }
+    ],
+    "PR": [
+      {
+        "code": "PR-021",
+        "base": "BP02-010",
+        "variant": true
+      },
+      {
+        "code": "PR-021S",
+        "base": "BP02-010",
+        "variant": true
+      },
+      {
+        "code": "PR-022",
+        "base": "BP02-013",
+        "variant": true
+      },
+      {
+        "code": "PR-022S",
+        "base": "BP02-013",
+        "variant": true
+      },
+      {
+        "code": "PR-023",
+        "base": "BP02-029",
+        "variant": true
+      },
+      {
+        "code": "PR-023S",
+        "base": "BP02-029",
+        "variant": true
+      },
+      {
+        "code": "PR-024",
+        "base": "BP02-044",
+        "variant": true
+      },
+      {
+        "code": "PR-025",
+        "base": "BP02-062",
+        "variant": true
+      },
+      {
+        "code": "PR-025S",
+        "base": "BP02-062",
+        "variant": true
+      },
+      {
+        "code": "PR-025S-ERR",
+        "base": "BP02-062",
+        "variant": true
+      },
+      {
+        "code": "PR-026",
+        "base": "BP02-072",
+        "variant": true
+      },
+      {
+        "code": "PR-026S",
+        "base": "BP02-072",
+        "variant": true
+      },
+      {
+        "code": "PR-027",
+        "base": "BP02-080",
+        "variant": true
+      },
+      {
+        "code": "PR-027S",
+        "base": "BP02-080",
+        "variant": true
+      },
+      {
+        "code": "PR-028",
+        "base": "BP02-092",
+        "variant": true
+      },
+      {
+        "code": "PR-029",
+        "base": "BP02-099",
+        "variant": true
+      },
+      {
+        "code": "PR-029S",
+        "base": "BP02-099",
+        "variant": true
+      },
+      {
+        "code": "PR-031",
+        "base": "BP02-025",
+        "variant": true
+      },
+      {
+        "code": "PR-032",
+        "base": "BP02-100",
+        "variant": true
+      },
+      {
+        "code": "PR-033",
+        "base": "BP02-095",
+        "variant": true
+      },
+      {
+        "code": "PR-034",
+        "base": "BP02-008",
+        "variant": true
+      },
+      {
+        "code": "PR-035",
+        "base": "BP02-009",
+        "variant": true
+      },
+      {
+        "code": "PR-036",
+        "base": "BP02-032",
+        "variant": true
+      },
+      {
+        "code": "PR-037",
+        "base": "BP02-048",
+        "variant": true
+      },
+      {
+        "code": "PR-038",
+        "base": "BP02-052",
+        "variant": true
+      },
+      {
+        "code": "PR-039",
+        "base": "BP02-056",
+        "variant": true
+      },
+      {
+        "code": "PR-040",
+        "base": "BP02-076",
+        "variant": true
+      },
+      {
+        "code": "PR-041",
+        "base": "BP02-077",
+        "variant": true
+      }
+    ],
+    "C": [
+      {
+        "code": "BP02-011",
+        "base": "BP02-011",
+        "variant": false
+      },
+      {
+        "code": "BP02-012",
+        "base": "BP02-012",
+        "variant": false
+      },
+      {
+        "code": "BP02-013",
+        "base": "BP02-013",
+        "variant": false
+      },
+      {
+        "code": "BP02-014",
+        "base": "BP02-014",
+        "variant": false
+      },
+      {
+        "code": "BP02-017",
+        "base": "BP02-017",
+        "variant": false
+      },
+      {
+        "code": "BP02-020",
+        "base": "BP02-020",
+        "variant": false
+      },
+      {
+        "code": "BP02-021",
+        "base": "BP02-021",
+        "variant": false
+      },
+      {
+        "code": "BP02-024",
+        "base": "BP02-024",
+        "variant": false
+      },
+      {
+        "code": "BP02-033",
+        "base": "BP02-033",
+        "variant": false
+      },
+      {
+        "code": "BP02-034",
+        "base": "BP02-034",
+        "variant": false
+      },
+      {
+        "code": "BP02-034-ERR",
+        "base": "BP02-034",
+        "variant": true
+      },
+      {
+        "code": "BP02-035",
+        "base": "BP02-035",
+        "variant": false
+      },
+      {
+        "code": "BP02-036",
+        "base": "BP02-036",
+        "variant": false
+      },
+      {
+        "code": "BP02-037",
+        "base": "BP02-037",
+        "variant": false
+      },
+      {
+        "code": "BP02-038",
+        "base": "BP02-038",
+        "variant": false
+      },
+      {
+        "code": "BP02-042",
+        "base": "BP02-042",
+        "variant": false
+      },
+      {
+        "code": "BP02-048",
+        "base": "BP02-048",
+        "variant": false
+      },
+      {
+        "code": "BP02-059",
+        "base": "BP02-059",
+        "variant": false
+      },
+      {
+        "code": "BP02-060",
+        "base": "BP02-060",
+        "variant": false
+      },
+      {
+        "code": "BP02-061",
+        "base": "BP02-061",
+        "variant": false
+      },
+      {
+        "code": "BP02-062",
+        "base": "BP02-062",
+        "variant": false
+      },
+      {
+        "code": "BP02-066",
+        "base": "BP02-066",
+        "variant": false
+      },
+      {
+        "code": "BP02-067",
+        "base": "BP02-067",
+        "variant": false
+      },
+      {
+        "code": "BP02-069",
+        "base": "BP02-069",
+        "variant": false
+      },
+      {
+        "code": "BP02-070",
+        "base": "BP02-070",
+        "variant": false
+      },
+      {
+        "code": "BP02-082",
+        "base": "BP02-082",
+        "variant": false
+      },
+      {
+        "code": "BP02-083",
+        "base": "BP02-083",
+        "variant": false
+      },
+      {
+        "code": "BP02-084",
+        "base": "BP02-084",
+        "variant": false
+      },
+      {
+        "code": "BP02-085",
+        "base": "BP02-085",
+        "variant": false
+      },
+      {
+        "code": "BP02-086",
+        "base": "BP02-086",
+        "variant": false
+      },
+      {
+        "code": "BP02-089",
+        "base": "BP02-089",
+        "variant": false
+      },
+      {
+        "code": "BP02-090",
+        "base": "BP02-090",
+        "variant": false
+      },
+      {
+        "code": "BP02-096",
+        "base": "BP02-096",
+        "variant": false
+      },
+      {
+        "code": "BP02-099",
+        "base": "BP02-099",
+        "variant": false
+      },
+      {
+        "code": "BP02-100",
+        "base": "BP02-100",
+        "variant": false
+      }
+    ],
+    "SSS": [
+      {
+        "code": "SOUL-011",
+        "base": "SOUL-011",
+        "variant": false
+      }
+    ]
+  },
+  "base": {
+    "BP02-001": {
+      "name": "Orserk – Thunderclap Roar",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-003": {
+      "name": "Faleris – Marcus' Soaring Wings",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-004": {
+      "name": "Chillet Ignis – Ember-Clad Dragon",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-007": {
+      "name": "Flambelle – Feverish Tears",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-008": {
+      "name": "Dazzi – Thunder Maiden",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-010": {
+      "name": "Relaxaurus Lux – Party Time",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-013": {
+      "name": "Foxparks – Breathing Practice",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-025": {
+      "name": "Frostallion – Everlasting Rime",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-026": {
+      "name": "Foxcicle – Aurora Hymn",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-029": {
+      "name": "Jolthog Cryst – Midwinter Awakening",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-022": {
+      "name": "Axel's Gambit",
+      "color": "Red",
+      "type": "Event"
+    },
+    "BP02-046": {
+      "name": "Victor's Gambit",
+      "color": "Blue",
+      "type": "Event"
+    },
+    "BP02-047": {
+      "name": "Love Overload",
+      "color": "Blue",
+      "type": "Event"
+    },
+    "BP02-049": {
+      "name": "Anubis – Noble Reaper",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-051": {
+      "name": "Bristla – Regal Gaze",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-055": {
+      "name": "Beegarde – Faithful Honor",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-073": {
+      "name": "Frostallion Noct – Eternal Darkness",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-074": {
+      "name": "Selyne – Saya's Moonlit Beacon",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-097": {
+      "name": "Jetragon – Legendary Guardian Dragon",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "BP02-072": {
+      "name": "Seed Machine Gun",
+      "color": "Green",
+      "type": "Event"
+    },
+    "BP02-099": {
+      "name": "Eikthyrdeer – Warden of the Woods",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "BP02-071": {
+      "name": "Lily's Gambit",
+      "color": "Green",
+      "type": "Event"
+    },
+    "BP02-094": {
+      "name": "Zoe's Gambit",
+      "color": "Purple",
+      "type": "Event"
+    },
+    "BP02-044": {
+      "name": "Frostallion Saddle",
+      "color": "Blue",
+      "type": "Gear"
+    },
+    "BP02-092": {
+      "name": "Frostallion Noct Saddle",
+      "color": "Purple",
+      "type": "Gear"
+    },
+    "BP02-028": {
+      "name": "Sibelyx – Silken Spinner",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-080": {
+      "name": "Mau – Greed Beckons",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-062": {
+      "name": "Dazemu – Stride of Oblivion",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-018": {
+      "name": "Rocket Launcher",
+      "color": "Red",
+      "type": "Gear"
+    },
+    "BP02-023": {
+      "name": "Marcus' Turf",
+      "color": "Red",
+      "type": "Event"
+    },
+    "BP02-027": {
+      "name": "Sweepa – Record Breaker",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-034": {
+      "name": "Swee – Hibernating Together",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-045": {
+      "name": "Sweepa Saddle",
+      "color": "Blue",
+      "type": "Gear"
+    },
+    "BP02-056": {
+      "name": "Lifmunk – Hidden Power",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-068": {
+      "name": "Lifmunk's Submachine Gun",
+      "color": "Green",
+      "type": "Gear"
+    },
+    "BP02-082": {
+      "name": "Daedream – Blissful Dreams",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-095": {
+      "name": "Saya's Crescent Moon",
+      "color": "Purple",
+      "type": "Event"
+    },
+    "BP02-009": {
+      "name": "Arsox – Blazing Fury",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-033": {
+      "name": "Pengullet – Locked and Loaded",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-043": {
+      "name": "Stun Baton",
+      "color": "Blue",
+      "type": "Gear"
+    },
+    "BP02-050": {
+      "name": "Mammorest – Gaia Crusher",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-063": {
+      "name": "Beware of Mammorest Sign",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "BP02-054": {
+      "name": "Quivern Botan – Meadow's Grace",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-069": {
+      "name": "Refined Metal Axe",
+      "color": "Green",
+      "type": "Gear"
+    },
+    "BP02-077": {
+      "name": "Shroomer Noct – Spores of the Void",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-087": {
+      "name": "Electric Medicine Workbench",
+      "color": "Purple",
+      "type": "Structure"
+    },
+    "BP02-075": {
+      "name": "Tombat – Resonance of Shadows",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-079": {
+      "name": "Nox – One-Way Ticket",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-002": {
+      "name": "Katress Ignis – Scathing Counter",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-015": {
+      "name": "Improved Furnace",
+      "color": "Red",
+      "type": "Structure"
+    },
+    "BP02-100": {
+      "name": "Awakening of Legends",
+      "color": "Colorless",
+      "type": "Event"
+    },
+    "BP02-005": {
+      "name": "Rayhound – Soaring Flash",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-012": {
+      "name": "Jolthog – 10-Million-Volt Barrier",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-014": {
+      "name": "Beakon – Thunderbolt Glory",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-037": {
+      "name": "Kingpaca Cryst – Frosty Solitude",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-048": {
+      "name": "Iceberg",
+      "color": "Blue",
+      "type": "Event"
+    },
+    "BP02-053": {
+      "name": "Dumud – Bountiful Earth",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-066": {
+      "name": "Pioneer Ranch",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "BP02-076": {
+      "name": "Prixter – Nightfall Stinger",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-078": {
+      "name": "Kitsun Noct – Umbral Prowler",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-083": {
+      "name": "Wixen Noct – Honeyed Temptation",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-090": {
+      "name": "Fine Bed",
+      "color": "Purple",
+      "type": "Structure"
+    },
+    "BP02-006": {
+      "name": "Mossanda Lux – Apex Grenadier",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-017": {
+      "name": "Mine",
+      "color": "Red",
+      "type": "Structure"
+    },
+    "BP02-016": {
+      "name": "Coal Quarry",
+      "color": "Red",
+      "type": "Structure"
+    },
+    "BP02-021": {
+      "name": "Mossanda Lux's Grenade Launcher",
+      "color": "Red",
+      "type": "Gear"
+    },
+    "BP02-020": {
+      "name": "Musket",
+      "color": "Red",
+      "type": "Gear"
+    },
+    "BP02-019": {
+      "name": "Flamethrower",
+      "color": "Red",
+      "type": "Gear"
+    },
+    "BP02-031": {
+      "name": "Broncherry Aqua – The Shape of Love",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-038": {
+      "name": "Suzaku Aqua – Tide Summoner",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-032": {
+      "name": "Kingpaca Cryst – Prideful Solitude",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-030": {
+      "name": "Gobfin – Sunken Memories",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-036": {
+      "name": "Celaray – Carefree Wanderer",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-035": {
+      "name": "Kelpsea – Spirited Splash",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "BP02-041": {
+      "name": "High Quality Hot Spring",
+      "color": "Blue",
+      "type": "Structure"
+    },
+    "BP02-042": {
+      "name": "Antique Partition",
+      "color": "Blue",
+      "type": "Structure"
+    },
+    "BP02-040": {
+      "name": "Water Fountain",
+      "color": "Blue",
+      "type": "Structure"
+    },
+    "BP02-039": {
+      "name": "Antique Cabinet",
+      "color": "Blue",
+      "type": "Structure"
+    },
+    "BP02-057": {
+      "name": "Eikthyrdeer Terra – Will of Nature",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-058": {
+      "name": "Digtoise – Pulverizing Whirl",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-061": {
+      "name": "Surfent Terra – Conqueror of the Sands",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-060": {
+      "name": "Hangyu – Heaven's Grip",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-052": {
+      "name": "Fuddler – Claw-Honing Mole",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-059": {
+      "name": "Cinnamoth – Wings of Allure",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "BP02-065": {
+      "name": "Electric Kitchen",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "BP02-067": {
+      "name": "Wooden Chest",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "BP02-064": {
+      "name": "Mill",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "BP02-070": {
+      "name": "Old Bow",
+      "color": "Green",
+      "type": "Gear"
+    },
+    "BP02-081": {
+      "name": "Sootseer – Grave Robber",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-086": {
+      "name": "Incineram Noct – Predator of Doom",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-085": {
+      "name": "Bushi Noct – Blade of Regret",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-084": {
+      "name": "Killamari – Abyssal Terror",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "BP02-088": {
+      "name": "Chandelier",
+      "color": "Purple",
+      "type": "Structure"
+    },
+    "BP02-089": {
+      "name": "Bear Trap (Small)",
+      "color": "Purple",
+      "type": "Structure"
+    },
+    "BP02-093": {
+      "name": "Poison Arrow Crossbow",
+      "color": "Purple",
+      "type": "Gear"
+    },
+    "BP02-091": {
+      "name": "Dark Grenade",
+      "color": "Purple",
+      "type": "Gear"
+    },
+    "BP02-096": {
+      "name": "Poison Fog",
+      "color": "Purple",
+      "type": "Event"
+    },
+    "BP02-098": {
+      "name": "Melpaca – A Fluffy Gift",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "BP02-011": {
+      "name": "Leezpunk Ignis – Hot-Blooded Finish",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "BP02-024": {
+      "name": "Flame Funnel",
+      "color": "Red",
+      "type": "Event"
+    },
+    "SOUL-011": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    }
+  }
+}
