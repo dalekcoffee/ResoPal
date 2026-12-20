@@ -57,6 +57,9 @@
   @keyframes rp-slam { 0% { transform:scale(1.9); opacity:0; letter-spacing:.5em; } 45% { transform:scale(1); opacity:1; letter-spacing:.16em; } 82% { opacity:1; } 100% { opacity:0; transform:scale(1.04); } }
   @keyframes rp-ring { 0% { transform:scale(.5); opacity:.9; } 100% { transform:scale(2.1); opacity:0; } }
 
+.pk { transition: transform .18s ease, filter .18s ease; }
+.pk:hover, .pk:focus-visible { transform: translateY(-8px) scale(1.02); filter: brightness(1.08); }
+.pk:active { transform: translateY(-2px) scale(1.0); }
 /* The page leans on motion: a drifting starfield, section rises, confetti bursts,
    ray sweeps. Readers who ask their OS for less of it should get less of it - the
    layout and colour are untouched, only the movement stops. */
@@ -314,16 +317,14 @@
           <div style="width:34px;height:34px;border-radius:11px;background:rgba(160,162,220,.16);border:1px solid rgba(160,162,220,.42);color:#b0b3ea;font:600 13px/33px 'JetBrains Mono',monospace;text-align:center">01</div>
           <div style="flex:1">
             <div style="font:400 25px/1.2 'Newsreader',serif">Rip a pack</div>
-            <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px"><span style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#b0b3ea;padding:3px 6px;border-radius:6px;background:rgba(160,162,220,.14);border:1px solid rgba(160,162,220,.3);margin-right:8px">{{ setCode }}</span>{{ setName }} &mdash; 7 cards a pack: four commons, two uncommons, one hit slot that&rsquo;s always Rare or better.</div>
+            <sc-if value="{{ choosingPack }}" hint-placeholder-val="{{ false }}">
+              <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px">Pick a pack to rip. Every card you pull lands in one binder, so you can open packs from both sets and import them together.</div>
+            </sc-if>
+            <sc-if value="{{ notChoosing }}" hint-placeholder-val="{{ true }}">
+              <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px"><span style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#b0b3ea;padding:3px 6px;border-radius:6px;background:rgba(160,162,220,.14);border:1px solid rgba(160,162,220,.3);margin-right:8px">{{ setCode }}</span>{{ setName }} &mdash; 7 cards a pack: four commons, two uncommons, one hit slot that&rsquo;s always Rare or better.</div>
+            </sc-if>
           </div>
           <div style="display:flex;gap:9px;padding-top:6px">
-            <sc-if value="{{ packSealed }}" hint-placeholder-val="{{ true }}">
-              <div style="display:flex;gap:6px;align-items:center;margin-right:6px">
-                <sc-for list="{{ setChips }}" as="sc" hint-placeholder-count="2">
-                  <button onClick="{{ sc.go }}" style="{{ sc.style }}">{{ sc.label }}</button>
-                </sc-for>
-              </div>
-            </sc-if>
             <div style="padding:9px 13px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(150,170,230,.14);text-align:center;white-space:nowrap">
               <div style="font:500 17px/1 'JetBrains Mono',monospace;color:#e8ecfa">{{ packCount }}</div>
               <div style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:#69769c;text-transform:uppercase;margin-top:6px">{{ packsWord }}</div>
@@ -336,6 +337,21 @@
         </div>
 
         <div style="position:relative;display:grid;place-items:center;min-height:520px;margin-top:18px">
+          <sc-if value="{{ choosingPack }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:56px;padding:6px 0 10px">
+              <sc-for list="{{ packChoices }}" as="pcx" hint-placeholder-count="2">
+                <button type="button" class="pk" onClick="{{ pcx.go }}" aria-label="{{ pcx.aria }}" style="display:flex;flex-direction:column;align-items:center;gap:16px;background:none;border:0;padding:0;cursor:pointer;color:inherit">
+                  <img src="{{ pcx.art }}" alt="" draggable="false" style="width:250px;height:527px;filter:drop-shadow(0 26px 44px rgba(4,7,18,.7));user-select:none;pointer-events:none">
+                  <span style="display:flex;flex-direction:column;align-items:center;gap:8px">
+                    <span style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#b0b3ea;padding:4px 8px;border-radius:6px;background:rgba(160,162,220,.14);border:1px solid rgba(160,162,220,.3)">{{ pcx.code }}</span>
+                    <span style="font:400 19px/1.2 'Newsreader',serif;color:#e8ecfa">{{ pcx.name }}</span>
+                    <span style="font:500 12px/1 'Figtree',sans-serif;color:#8e9ac0">Tap to rip</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
           <sc-if value="{{ packSealed }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
               <div style="position:relative;width:250px;height:527px;filter:drop-shadow(0 26px 44px rgba(4,7,18,.7))">
@@ -369,6 +385,7 @@
                 </div>
                 <button type="button" onClick="{{ openPack }}" style="padding:9px 14px;border-radius:11px;border:1px solid rgba(150,170,230,.2);background:transparent;color:#8e9ac0;font:500 12px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap">or click to open</button>
               </div>
+              <button type="button" onClick="{{ backToPicker }}" style="background:none;border:0;padding:6px 10px;color:#8e9ac0;font:500 12.5px/1 'Figtree',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px">&larr; Choose a different pack</button>
             </div>
           </sc-if>
 
@@ -452,6 +469,7 @@
               </div>
               <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
                 <button type="button" onClick="{{ nextPack }}" style="padding:15px 24px;border-radius:15px;border:1px solid rgba(150,170,230,.24);background:rgba(255,255,255,.04);color:#e8ecfa;font:600 14.5px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap">{{ nextPackLabel }}</button>
+                <button type="button" onClick="{{ backToPicker }}" style="padding:15px 24px;border-radius:15px;border:1px solid rgba(150,170,230,.24);background:rgba(255,255,255,.04);color:#e8ecfa;font:600 14.5px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap">Choose a different pack</button>
                 <button type="button" onClick="{{ importPulls }}" style="padding:15px 26px;border-radius:15px;border:0;background:#a9abee;color:#1a2038;font:600 14.5px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap">{{ importPullsLabel }}</button>
               </div>
             </div>
@@ -875,7 +893,7 @@ const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
 // the proxy in docs/WORKER.md exists to solve. Point this at the deployed Worker and
 // every deck bakes; leave it empty and only the art committed under data/art/ works.
 // Bump on every commit that changes the site (YYYY.MM.DD.N).
-const SITE_VERSION = '2026.12.20.2';
+const SITE_VERSION = '2026.12.20.3';
 const ART_PROXY = 'https://resopal-proxy.dalek.workers.dev';
 const RARITY_HUE = {C:'#9aa6c8', U:'#a4d4ba', R:'#a3cfd8', RR:'#c2a3e2', SR:'#e3c893', OSR:'#e0b393', SP:'#dfa2ab', SSP:'#e5a8c0'};
 const CACHE_KEY = 'resopal.demo.imgcache.v1';
@@ -890,6 +908,7 @@ const SETS = {
   BP01: { name: 'Dawn of Palpagos', pack: 'assets/pack-bp01.png' },
   BP02: { name: 'Legends Awaken', pack: 'assets/pack-bp02.png' }
 };
+const hasSetParam = () => { try { const q = new URLSearchParams(location.search).get('set'); return !!(q && SETS[q.toUpperCase()]); } catch (e) { return false; } };
 const startSet = () => {
   try { const q = new URLSearchParams(location.search).get('set'); if (q && SETS[q.toUpperCase()]) return q.toUpperCase(); } catch (e) {}
   return SET;
@@ -929,7 +948,7 @@ class Component extends DCLogic {
     step: 0, variants: {}, soulSkipped: false, soulCode: 'SOUL-001', soulCount: 10, soulList: SOULS,
     backSrc: 'assets/DefaultBack.png', backCustom: false, zoom: 1, rot: 0, ox: 0, oy: 0,
     deckLabel: 'Kindling Rush', soulOwnBack: false, failNext: false,
-    mode: 'deck', packStage: 'sealed', tear: 0, pack: [], revealIdx: 0, flipped: false, set: startSet(), setName: (SETS[startSet()] || SETS[SET]).name,
+    mode: 'deck', packStage: 'sealed', tear: 0, pack: [], revealIdx: 0, flipped: false, set: startSet(), setName: (SETS[startSet()] || SETS[SET]).name, choosing: !hasSetParam(),
     celebrate: null, packCount: 0, binder: [], discarded: {}, fromPulls: false,
     cardDX: 0, cardOut: 0, cardDrag: false, snap: false, hold: false, celId: null,
     batch: 1, packsLeft: 1, tearDir: 1, torn: false, tearDrag: false, lifting: false, dragging: false, dropHot: false,
@@ -993,15 +1012,22 @@ class Component extends DCLogic {
     this.loadSet(this.state.set);
   }
 
-  // Switching set discards the unopened pack and the pull queue - they were rolled
-  // from the other set's pool - and starts a fresh sealed pack. Only offered while
-  // a pack is sealed, so it can never yank a pack out of a reveal in progress.
+  // The pack picker. Choosing a set starts a fresh sealed pack of it; choosing the
+  // set you are already on keeps its loaded pool and queue. A different set drops
+  // the unopened pack and the pull queue - they were rolled from the other pool.
+  // The binder is deliberately untouched: cards from every pack stack up in it.
+  // Going back is offered only from a sealed or finished pack, never mid-reveal.
   curSet = SET;   // which set the in-flight fetches belong to; loadSet() moves it
-  pickSet = (key) => {
-    if (!SETS[key] || key === this.state.set || this.state.packStage !== 'sealed') return;
-    this.setState({ set: key, setName: SETS[key].name, pack: [], tear: 0, torn: false, lifting: false, revealIdx: 0, celebrate: null });
-    this.loadSet(key);
+  choosePack = (key) => {
+    if (!SETS[key]) return;
+    const same = key === this.curSet;
+    this.setState({
+      choosing: false, set: key, setName: SETS[key].name, packStage: 'sealed',
+      pack: same ? this.rollPack() : [], tear: 0, torn: false, lifting: false, revealIdx: 0, cardDX: 0, cardOut: 0, celebrate: null
+    });
+    if (!same) this.loadSet(key);
   };
+  backToPicker = () => { if (this.state.packStage !== 'reveal') this.setState({ choosing: true }); };
 
   // Everything set-specific, in one place: weights, pool, the pull queue. Called at
   // mount and whenever the player picks the other set. A response that lands after
@@ -1873,19 +1899,16 @@ class Component extends DCLogic {
       setName: s.setName || SETS[s.set].name,
       packArt: SETS[s.set].pack,
       packAlt: SETS[s.set].name + ' booster pack',
-      setChips: Object.keys(SETS).map(k => ({
-        label: k,
-        go: () => this.pickSet(k),
-        style: 'padding:8px 12px;border-radius:10px;cursor:pointer;transition:all .15s;font:600 12px/1 \'JetBrains Mono\',monospace;letter-spacing:.06em;' + (s.set === k
-          ? 'background:rgba(160,162,220,.26);border:1px solid rgba(160,162,220,.6);color:#e8ecfa'
-          : 'background:rgba(255,255,255,.035);border:1px solid rgba(150,170,230,.14);color:#8e9ac0')
-      })),
       binderCount: s.binder.length,
       hasBinder: s.binder.length > 0,
       binderLabel: s.binder.length + ' cards from ' + s.packCount + (s.packCount === 1 ? ' pack' : ' packs'),
-      packSealed: s.packStage === 'sealed',
-      packRevealing: s.packStage === 'reveal',
-      packDone: s.packStage === 'done',
+      choosingPack: s.choosing,
+      notChoosing: !s.choosing,
+      packSealed: s.packStage === 'sealed' && !s.choosing,
+      packRevealing: s.packStage === 'reveal' && !s.choosing,
+      packDone: s.packStage === 'done' && !s.choosing,
+      packChoices: Object.keys(SETS).map(k => ({ code: k, name: SETS[k].name, art: SETS[k].pack, aria: 'Rip a ' + SETS[k].name + ' pack', go: () => this.choosePack(k) })),
+      backToPicker: this.backToPicker,
       tearPct: Math.round((s.torn ? 1 : s.tear) * 100) + '%',
       tearHintWrapStyle: 'display:flex;flex-direction:column;align-items:center;gap:11px;transition:opacity .3s ease;opacity:' + (s.lifting ? '0' : '1'),
       tearHintStyle: "font:600 14px/1 'Figtree',sans-serif;color:#dbe2f5" + (s.torn ? '' : ';animation:rp-bob 2.4s ease-in-out infinite'),
@@ -2319,7 +2342,7 @@ class Component extends DCLogic {
       pips: Array.from({ length: s.pack.length || 7 }).map((x, i) => ({
         style: 'width:' + (i === s.revealIdx ? '22px' : '7px') + ';height:7px;border-radius:99px;transition:all .2s;background:' + (i < s.revealIdx ? '#a4d4ba' : i === s.revealIdx ? '#a9abee' : 'rgba(150,170,230,.22)')
       })),
-      startOver: () => { if (this.timer) clearInterval(this.timer); this.out = null; this.outSig = null; this.setState({ stage: 'input', step: 0, input: '', cardQ: '', picks: [], gen: null, ready: false, staleExport: false, error: null, variants: {}, notice: null, fromPulls: false, fromCards: false, deck: null, deckSource: null, profile: null, busy: null, importError: null, unknown: [], sizeMain: null, sizeSoul: null, outSize: 0, discarded: {}, binder: [], packCount: 0, packStage: 'sealed', tear: 0, torn: false, lifting: false, pack: [], batch: 1, packsLeft: 1, deckLabel: 'Kindling Rush' }); this.glide(0); }
+      startOver: () => { if (this.timer) clearInterval(this.timer); this.out = null; this.outSig = null; this.setState({ stage: 'input', step: 0, input: '', cardQ: '', picks: [], gen: null, ready: false, staleExport: false, error: null, variants: {}, notice: null, fromPulls: false, fromCards: false, deck: null, deckSource: null, profile: null, busy: null, importError: null, unknown: [], sizeMain: null, sizeSoul: null, outSize: 0, discarded: {}, binder: [], packCount: 0, packStage: 'sealed', choosing: true, tear: 0, torn: false, lifting: false, pack: [], batch: 1, packsLeft: 1, deckLabel: 'Kindling Rush' }); this.glide(0); }
     };
     const cur = s.pack[s.revealIdx];
     if (cur) {
