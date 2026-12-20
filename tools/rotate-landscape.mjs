@@ -17,6 +17,13 @@
  * stale or wrong; the image cannot. The pools are used only to know which codes
  * exist, which is what CLAUDE.md's "never invent card data" asks for.
  *
+ * The codes come from three places: Palify's live catalogue (https://palify.org/api/cards,
+ * every set - so a set nobody has snapshotted yet is covered), the committed
+ * data/pool-*.json, and --codes. Which of them to turn is still decided only by
+ * measuring. A code the catalogue lists but whose image Palify does not serve is a 404,
+ * which fetchCard already tolerates (reported as "missing", not a failure). If the
+ * catalogue itself cannot be fetched, a warning is logged and pools + --codes are used.
+ *
  *   node tools/rotate-landscape.mjs [--check] [--codes BP02-014,BP02-015]
  *
  *   --check   report what would change and write nothing (exit 1 if stale)
@@ -48,9 +55,37 @@ const extra = (args[args.indexOf('--codes') + 1] || '').split(',').map((s) => s.
 
 const CODE = /^[A-Z][A-Z0-9]{1,5}-[0-9]{1,4}[A-Z]{0,4}$/;
 
-/** Every code the committed pools know about, plus anything passed with --codes. */
+const UA = 'ResoPal/1.0 (+https://resopal.dalek.coffee)';
+
+/** Palify's full catalogue (no set param = every set). Returns [] after 3 failed attempts. */
+async function catalogueCodes() {
+  const url = `${UPSTREAM}/api/cards`;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const { cards } = await r.json();
+      if (!Array.isArray(cards) || !cards.length) throw new Error('no cards in response');
+      const out = [];
+      for (const c of cards) {
+        if (typeof c.code === 'string') out.push(c.code.toUpperCase());
+        for (const p of c.printings || []) if (typeof p.code === 'string') out.push(p.code.toUpperCase());
+      }
+      return out.filter((c) => CODE.test(c));
+    } catch (e) {
+      if (attempt === 3) {
+        console.warn(`WARNING: could not fetch Palify's catalogue (${e.message}); using committed pools + --codes only`);
+        return [];
+      }
+      await new Promise((r) => setTimeout(r, 400 * 2 ** attempt));
+    }
+  }
+}
+
+/** Every code in Palify's live catalogue and the committed pools, plus anything passed with --codes. */
 async function allCodes() {
   const codes = new Set(extra.filter((c) => CODE.test(c)));
+  for (const c of await catalogueCodes()) codes.add(c);
   for (const f of await readdir(path.join(ROOT, 'data'))) {
     if (!/^pool-.*\.json$/.test(f)) continue;
     const pool = JSON.parse(await readFile(path.join(ROOT, 'data', f), 'utf8'));
@@ -100,7 +135,7 @@ async function handle(code) {
 }
 
 const codes = await allCodes();
-console.log(`checking ${codes.length} printings from data/pool-*.json${extra.length ? ` (+${extra.length} passed in)` : ''}`);
+console.log(`checking ${codes.length} printings from Palify's catalogue + data/pool-*.json${extra.length ? ` (+${extra.length} passed in)` : ''}`);
 
 for (let i = 0; i < codes.length; i += CONCURRENCY) {
   await Promise.all(codes.slice(i, i + CONCURRENCY).map(handle));
