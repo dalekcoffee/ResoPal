@@ -151,14 +151,14 @@
           <div style="width:34px;height:34px;border-radius:11px;background:rgba(160,162,220,.16);border:1px solid rgba(160,162,220,.42);color:#b0b3ea;font:600 13px/33px 'JetBrains Mono',monospace;text-align:center">01</div>
           <div>
             <div style="font:400 25px/1.2 'Newsreader',serif">Your deck</div>
-            <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px">Paste a public deck URL, a profile URL, or a card code &mdash; upload a file for a private deck, or search for individual cards by name.</div>
+            <div style="font:400 13.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;margin-top:9px">Paste a public deck URL, a profile URL, a card code or a whole deck list &mdash; upload a file for a private deck, or search for individual cards by name.</div>
           </div>
         </div>
 
         <div onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="{{ dropZoneStyle }}">
-          <div style="font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.13em;color:#8e9ac0;text-transform:uppercase;margin:2px 2px 10px">Public deck, profile or card code</div>
+          <div style="font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.13em;color:#8e9ac0;text-transform:uppercase;margin:2px 2px 10px">Public deck, profile, card code or deck list</div>
           <div style="display:flex;gap:12px;align-items:stretch">
-            <input type="text" value="{{ inputVal }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="https://palify.org/decks/f2dd143c-8e6f-4142-87d2-051195185f96" style="flex:1;min-width:0;height:58px;padding:0 18px;border-radius:16px;background:rgba(7,11,23,.72);border:1px solid rgba(150,170,230,.2);color:#e8ecfa;font:400 15px/1 'Figtree',sans-serif">
+            <input type="text" value="{{ inputVal }}" onChange="{{ onInput }}" onPaste="{{ onPaste }}" onKeyDown="{{ onKey }}" placeholder="https://palify.org/decks/f2dd143c-8e6f-4142-87d2-051195185f96" style="flex:1;min-width:0;height:58px;padding:0 18px;border-radius:16px;background:rgba(7,11,23,.72);border:1px solid rgba(150,170,230,.2);color:#e8ecfa;font:400 15px/1 'Figtree',sans-serif">
             <button type="button" onClick="{{ submit }}" style="{{ submitStyle }}" style-hover="background:#b8baf4">{{ submitLabel }}</button>
           </div>
 
@@ -1081,6 +1081,36 @@ class Component extends DCLogic {
     return this.catP;
   }
 
+  // The snapshots only cover the sets ResoPal rolls. For any other set the relay's
+  // /api/resolve validates the codes against Palify's live catalogue, so what it
+  // returns (name, rarity, printing) is merged into this.cat. Nothing is invented:
+  // on any failure the codes stay unknown and setDeck reports them as before.
+  async resolveUnknown(entries) {
+    try {
+      const cat = this.cat;
+      if (!cat || !ART_PROXY) return;
+      const codes = [];
+      (entries || []).forEach(e => {
+        const c = String(e.code || '').toUpperCase();
+        if (c && !cat.byPrint[c] && !cat.byBase[c] && codes.indexOf(c) < 0) codes.push(c);
+      });
+      if (!codes.length) return;
+      const r = await fetch(ART_PROXY.replace(/\/$/, '') + '/api/resolve', {
+        method: 'POST', headers: { 'content-type': 'text/plain' },
+        body: codes.map(c => '1x ' + c).join('\n'),
+      });
+      if (!r.ok) return;
+      const j = await r.json();
+      (j.cards || []).forEach(c => {
+        if (!c || !c.code || !c.base) return;
+        cat.byPrint[c.code] = c.base;
+        const b = cat.byBase[c.base] || (cat.byBase[c.base] = { name: c.name || c.base, hue: '#9aa6c8', color: '', type: '', prints: [] });
+        if (b.prints.some(p => p[0] === c.code)) return;
+        b.prints[c.code === c.base ? 'unshift' : 'push']([c.code, c.rarity || '?']);
+      });
+    } catch (e) { /* unresolved codes are reported by setDeck */ }
+  }
+
   // Every import lands here, and this is the only place a deck is built.
   //
   // Quantities merge onto the BASE card: a row bakes exactly one printing (rows()
@@ -1153,7 +1183,8 @@ class Component extends DCLogic {
     Promise.all([this.getJSON('/deck/' + uuid), this.catalogue()])
       .then(([j]) => {
         if (!j || !j.cards || !j.cards.length) return this.importFailed('Palify shows no cards in that deck, so there is nothing to bake.');
-        this.setDeck(j.cards, j.name || fallbackName || 'Palify deck', 'palify.org/decks/' + uuid.slice(0, 8));
+        return this.resolveUnknown(j.cards).then(() =>
+          this.setDeck(j.cards, j.name || fallbackName || 'Palify deck', 'palify.org/decks/' + uuid.slice(0, 8)));
       })
       .catch(e => this.importFailed(e && e.status === 404
         ? 'Palify has no public deck at that link. A private deck never comes through a URL \u2014 export it from Palify and drop the file in.'
@@ -1178,6 +1209,7 @@ class Component extends DCLogic {
     try {
       const [{ parseDeckList }] = await Promise.all([import('./web/decklist.js'), this.catalogue()]);
       const { deck } = parseDeckList(text);
+      await this.resolveUnknown(deck);
       this.setDeck(deck, label || this.listName(text) || null, source);
     } catch (e) {
       this.importFailed('That list could not be read \u2014 ' + ((e && e.message) || 'the file would not open') + '.');
@@ -1195,7 +1227,7 @@ class Component extends DCLogic {
   // Palify's .txt export opens with `# <deck name> (<n> cards)`, and that name is
   // better than the filename. Only the first comment line is read.
   listName(text) {
-    const m = /^\s*#\s*(\S.*?)\s*(?:\(\s*\d+\s*cards?\s*\))?\s*$/m.exec(String(text || '').split(/\r?\n/)[0] || '');
+    const m = /^\s*#\s*(?!\(\s*\d+\s*cards?\s*\)\s*$)(\S.*?)\s*(?:\(\s*\d+\s*cards?\s*\))?\s*$/m.exec(String(text || '').split(/\r?\n/)[0] || '');
     return m ? m[1] : '';
   }
 
@@ -1903,6 +1935,16 @@ class Component extends DCLogic {
       gauge: this.gauge,
       inputVal: s.input,
       onInput: e => this.setState({ input: e.target.value, error: null, notice: null }),
+      // A single-line input strips newlines from a paste, so a whole deck list would collapse
+      // to one line. Catch a multi-line paste first and import it as a list.
+      onPaste: e => {
+        const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        if (!/\r?\n/.test(text.trim())) return;
+        e.preventDefault();
+        const n = text.split(/\r?\n/).filter(l => l.trim()).length;
+        this.setState({ input: 'Pasted list \u2014 ' + n + ' lines', error: null, notice: null });
+        this.importText(text, null, 'pasted list');
+      },
       onKey: e => { if (e.key === 'Enter') this.detect(); },
       submit: this.detect,
       onDragOver: e => { e.preventDefault(); if (!s.dropHot) this.setState({ dropHot: true }); },
@@ -1976,7 +2018,7 @@ class Component extends DCLogic {
         + ';transition:all .15s;white-space:nowrap',
       error: !!s.error,
       errorTitle: s.error === 'empty' ? 'Nothing to convert yet' : s.error === 'unknown' ? 'That Palify page isn\u2019t a deck or a profile' : 'That isn\u2019t a deck link, a card code or a list',
-      errorBody: s.error === 'empty' ? 'Paste a deck link, a profile link or a card code \u2014 or drop a file exported from Palify.' : s.error === 'unknown' ? 'ResoPal reads deck pages (/decks/\u2026) and profile pages (/u/\u2026). If the deck is private, no URL will work \u2014 export it from Palify and drop the file in.' : 'A card code on its own works too \u2014 BP01-053, or 2x BP01-053. For a whole deck, paste its Palify link or drop the exported .txt / .csv here.',
+      errorBody: s.error === 'empty' ? 'Paste a deck link, a profile link or a card code \u2014 or drop a file exported from Palify.' : s.error === 'unknown' ? 'ResoPal reads deck pages (/decks/\u2026) and profile pages (/u/\u2026). If the deck is private, no URL will work \u2014 export it from Palify and drop the file in.' : 'A card code on its own works too \u2014 BP01-053, or 2x BP01-053. For a whole deck, paste its Palify link or drop the exported .txt / .csv here. So does a pasted list, one card per line: 4x Name [BP01-025].',
 
       showPicker: s.stage === 'picker',
       handle: (s.profile && s.profile.title) || s.handle,
