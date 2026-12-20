@@ -58,6 +58,106 @@
         "SSP": 1,
         "SSS": 1
       }
+    },
+    "BP02": {
+      "name": "Legends Awaken",
+      "code": "BP02",
+      "$comment": "Odds copied from BP01: Bushiroad has not published BP02 pull rates either. Same pack shape, same hit-slot table. Edit here to change what players pull.",
+      "packSize": 7,
+      "packsPerBox": 12,
+      "slots": [
+        {
+          "rarity": "C",
+          "count": 4,
+          "note": "commons"
+        },
+        {
+          "rarity": "U",
+          "count": 2,
+          "note": "uncommons"
+        },
+        {
+          "rarity": "HIT",
+          "count": 1,
+          "note": "always R or better"
+        }
+      ],
+      "hitSlot": {
+        "R": 60.8,
+        "RR": 20,
+        "SR": 10,
+        "SP": 5,
+        "OSR": 2.5,
+        "SSP": 1.2,
+        "SSS": 0.5
+      },
+      "perPackBonus": {
+        "$comment": "Multipliers applied to this set's hit slot only. 1 = published odds. Raise for events.",
+        "RR": 1,
+        "SR": 1,
+        "SP": 1,
+        "OSR": 1,
+        "SSP": 1,
+        "SSS": 1
+      }
+    }
+  },
+  "box": {
+    "$comment": "Box model, read by the Worker (not the site fallback, which still uses each set's hitSlot). Every box is `size` packs. The hit slots of a box are not independent: `guaranteed` rarities are always present, `fill` rolls the remaining slots, `extras` are per-box chances of one more of a rarity replacing a filler slot, and `godPack` is the per-box chance that one pack is replaced outright. The chances are tuned for fun, not accuracy - the guarantees come from opened BP02 boxes (3 SR + 1 OSR minimum, sometimes a 2nd OSR or an SP, rarely an SSP, very rarely a god pack); the extras/god numbers are estimates of sometimes/rarely/very rarely. A set can override this with its own `box`, or set `box: false` for independent per-pack odds. globalBonus and perPackBonus scale `fill` (above R) and `extras`, never `guaranteed` or `godPack`.",
+    "size": 12,
+    "guaranteed": [
+      {
+        "rarity": "SR",
+        "count": 3
+      },
+      {
+        "rarity": "OSR",
+        "count": 1
+      }
+    ],
+    "fill": {
+      "R": 72,
+      "RR": 24,
+      "SR": 4
+    },
+    "extras": [
+      {
+        "rarity": "OSR",
+        "chance": 0.3,
+        "note": "a second OSR in the box"
+      },
+      {
+        "rarity": "SP",
+        "chance": 0.3,
+        "note": "an SP in the box"
+      },
+      {
+        "rarity": "SSP",
+        "chance": 0.05,
+        "note": "rarely"
+      }
+    ],
+    "godPack": {
+      "chance": 0.005,
+      "note": "very rarely: one pack of 1 SR, 4 SP, 1 SSP, 1 SSS soul",
+      "cards": [
+        {
+          "rarity": "SR",
+          "count": 1
+        },
+        {
+          "rarity": "SP",
+          "count": 4
+        },
+        {
+          "rarity": "SSP",
+          "count": 1
+        },
+        {
+          "rarity": "SSS",
+          "count": 1
+        }
+      ]
     }
   },
   "globalBonus": {
