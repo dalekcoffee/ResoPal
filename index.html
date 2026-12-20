@@ -34,7 +34,7 @@
   a { color:#a3cfd8; text-decoration:none; border-bottom:1px solid rgba(111,214,232,.35); }
   a:hover { color:#a5e9f5; border-bottom-color:rgba(165,233,245,.7); }
   input, button, select, textarea { font-family:'Figtree',system-ui,sans-serif; }
-  input:focus-visible, button:focus-visible { outline:2px solid #9a9ce0; outline-offset:2px; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline:2px solid #9a9ce0; outline-offset:2px; }
   ::selection { background:rgba(160,162,220,.4); }
   img { -webkit-user-drag:none; user-drag:none; -webkit-touch-callout:none; user-select:none; pointer-events:none; }
   /* The ripper is a drag surface, not a document. user-select:none on the drag
@@ -126,19 +126,8 @@
       </div>
 
       <div style="position:relative;height:420px">
-        <div style="position:absolute;left:8%;top:16%;width:186px;height:260px;border-radius:14px;transform:rotate(-13deg);box-shadow:0 26px 60px rgba(3,6,18,.7);overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(150deg,#2a1832,#141a3a)">
-          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, rgba(194,163,226,.16) 0 9px, rgba(194,163,226,0) 9px 18px)"></div>
-          <img src="https://palify.org/cards/w256/BP01-002.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div style="position:absolute;right:6%;top:12%;width:186px;height:260px;border-radius:14px;transform:rotate(11deg);box-shadow:0 26px 60px rgba(3,6,18,.7);overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(150deg,#123048,#141a3a)">
-          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, rgba(163,207,216,.16) 0 9px, rgba(163,207,216,0) 9px 18px)"></div>
-          <img src="https://palify.org/cards/w256/BP01-007.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div style="position:absolute;left:50%;top:26%;width:212px;height:296px;margin-left:-106px;border-radius:16px;transform:rotate(-2deg);box-shadow:0 34px 74px rgba(3,6,18,.8);overflow:hidden;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,#3a1620,#1a1230)">
-          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, rgba(221,156,156,.18) 0 9px, rgba(221,156,156,0) 9px 18px)"></div>
-          <img src="https://palify.org/cards/w512/BP01-001.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div style="position:absolute;left:50%;bottom:36px;margin-left:-118px;display:flex;align-items:center;gap:10px;padding:9px 15px;border-radius:99px;background:rgba(13,19,38,.9);border:1px solid rgba(150,170,230,.18);backdrop-filter:blur(8px)">
+        <div data-rp="hand" style="position:absolute;inset:0"></div>
+        <div style="position:absolute;left:50%;bottom:36px;margin-left:-118px;display:flex;align-items:center;gap:10px;padding:9px 15px;z-index:5;border-radius:99px;background:rgba(13,19,38,.9);border:1px solid rgba(150,170,230,.18);backdrop-filter:blur(8px)">
           <span style="width:6px;height:6px;border-radius:50%;background:#e3c893"></span>
           <span style="font:500 11.5px/1 'Figtree',sans-serif;color:#9aa6c8">Card art &amp; data from Palify</span>
         </div>
@@ -157,8 +146,8 @@
 
         <div onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="{{ dropZoneStyle }}">
           <div style="font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.13em;color:#8e9ac0;text-transform:uppercase;margin:2px 2px 10px">Public deck, profile, card code or deck list</div>
-          <div style="display:flex;gap:12px;align-items:stretch">
-            <input type="text" value="{{ inputVal }}" onChange="{{ onInput }}" onPaste="{{ onPaste }}" onKeyDown="{{ onKey }}" placeholder="https://palify.org/decks/f2dd143c-8e6f-4142-87d2-051195185f96" style="flex:1;min-width:0;height:58px;padding:0 18px;border-radius:16px;background:rgba(7,11,23,.72);border:1px solid rgba(150,170,230,.2);color:#e8ecfa;font:400 15px/1 'Figtree',sans-serif">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <textarea rows="5" value="{{ inputVal }}" onChange="{{ onInput }}" onPaste="{{ onPaste }}" onKeyDown="{{ onKey }}" placeholder="https://palify.org/decks/f2dd143c-8e6f-4142-87d2-051195185f96   — or paste a deck list:&#10;2x Mossanda – Guard Captain [TD02-001]&#10;2x Gumoss – Dreamy Seedling [TD02-002]&#10;2x Flopie – Snack Lover [TD02-003]&#10;…" style="flex:1;min-width:0;min-height:144px;height:144px;resize:vertical;padding:14px 18px;border-radius:16px;background:rgba(7,11,23,.72);border:1px solid rgba(150,170,230,.2);color:#e8ecfa;font:400 15px/1.5 'Figtree',sans-serif"></textarea>
             <button type="button" onClick="{{ submit }}" style="{{ submitStyle }}" style-hover="background:#b8baf4">{{ submitLabel }}</button>
           </div>
 
@@ -504,7 +493,8 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:14px;margin:24px 0 14px;padding:12px 16px;border-radius:14px;background:rgba(7,11,23,.5);border:1px solid rgba(150,170,230,.12)">
-          <div style="font:400 12.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;flex:1">Where a card has more than one printing, pick the art you want &mdash; base print is selected by default. Sideways <span style="color:#e3c893">Structure</span> cards are rotated for you.</div>
+          <div style="font:400 12.5px/1.5 'Figtree',sans-serif;color:#8e9ac0;flex:1">Where a card has more than one printing, pick the art you want &mdash; base print is selected by default, or pick Best artwork to switch every card to its rarest art. Sideways <span style="color:#e3c893">Structure</span> cards are rotated for you.</div>
+          <button type="button" onClick="{{ allBest }}" style="padding:9px 13px;border-radius:11px;border:1px solid rgba(150,170,230,.2);background:transparent;color:#9aa6c8;font:500 12px/1 'Figtree',sans-serif;cursor:pointer;transition:all .15s;white-space:nowrap" style-hover="color:#e8ecfa;border-color:rgba(150,170,230,.45)">Best artwork</button>
           <button type="button" onClick="{{ allBase }}" style="padding:9px 13px;border-radius:11px;border:1px solid rgba(150,170,230,.2);background:transparent;color:#9aa6c8;font:500 12px/1 'Figtree',sans-serif;cursor:pointer;transition:all .15s;white-space:nowrap" style-hover="color:#e8ecfa;border-color:rgba(150,170,230,.45)">Reset all to base art</button>
         </div>
 
@@ -582,7 +572,7 @@
         </div>
 
         <div style="{{ soulBodyStyle }}">
-          <div style="display:flex;gap:10px;margin-top:24px">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-height:430px;overflow-y:auto;padding-right:4px">
             <sc-for list="{{ souls }}" as="s" hint-placeholder-count="8">
               <button type="button" onClick="{{ s.pick }}" style="{{ s.style }}">
                 <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, rgba(205,180,232,.22) 0 8px, rgba(205,180,232,0) 8px 16px)"></div>
@@ -869,7 +859,7 @@ const CARDS = [
   {code:'BP01-081', name:'Lovander \u2013 Heartstealer', n:3, hue:'#c2a3e2', prints:[['BP01-081','C'],['BP01-081SR','SR']]},
   {code:'BP01-085', name:'Maraith \u2013 Twilight Messenger', n:2, hue:'#c2a3e2', prints:[['BP01-085','U']]}
 ];
-const SOULS = ['SOUL-000','SOUL-001','SOUL-002','SOUL-003','SOUL-005','SOUL-006','SOUL-007','SOUL-008'];
+const SOULS = ['SOUL-000','SOUL-001','SOUL-002','SOUL-003','SOUL-004','SOUL-005','SOUL-006','SOUL-007','SOUL-008'];
 const RESREC = 'resrec:///U-ukilop/R-e7100d16-9b62-4d74-b8e0-058b0492764f';
 const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 // Baking reads pixels, and a cross-origin image taints the canvas - so bake art can
@@ -916,7 +906,7 @@ const WEIGHTS = {
 class Component extends DCLogic {
   state = {
     input: '', error: null, stage: 'input', handle: 'dalek', pickerEmpty: false,
-    step: 0, variants: {}, soulSkipped: false, soulCode: 'SOUL-001', soulCount: 10,
+    step: 0, variants: {}, soulSkipped: false, soulCode: 'SOUL-001', soulCount: 10, soulList: SOULS,
     backSrc: 'assets/DefaultBack.png', backCustom: false, zoom: 1, rot: 0, ox: 0, oy: 0,
     deckLabel: 'Kindling Rush', soulOwnBack: false, failNext: false,
     mode: 'deck', packStage: 'sealed', tear: 0, pack: [], revealIdx: 0, flipped: false, setName: WEIGHTS.name,
@@ -930,7 +920,45 @@ class Component extends DCLogic {
     vw: typeof window !== 'undefined' ? window.innerWidth : 1440, imgBudget: 6
   };
 
+  // The hero hand lives inside a conditional block, so it can unmount/remount; follow the element.
+  syncHand() {
+    const el = document.querySelector('[data-rp="hand"]');
+    if (el === this.handEl) return;
+    this.hand && this.hand.stop(); this.hand = null;
+    this.handEl = el;
+    if (el) import('./web/hand.js').then(m => { if (this.handEl === el) this.hand = m.startHand(el); });
+  }
+  componentDidUpdate() { this.syncHand(); }
+
+  // Palify's API has no SOUL set, so find souls by loading the same image URLs the grid shows.
+  // Up to 4 in flight, in index order; stop after 5 consecutive misses or at SOUL-099.
+  probeSouls() {
+    if (this.soulProbed) return;
+    this.soulProbed = true;
+    const found = new Set(), missed = new Set();
+    const load = (code) => new Promise(res => {
+      const im = new Image();
+      im.onload = () => res(true); im.onerror = () => res(false);
+      im.src = this.img(code);
+    });
+    let next = 0, stop = false;
+    const worker = async () => {
+      while (!stop && next < 100) {
+        const i = next++;
+        const ok = await load('SOUL-' + String(i).padStart(3, '0'));
+        if (ok) found.add(i); else missed.add(i);
+        // 5 consecutive missed indices end the probe
+        for (let k = Math.max(0, i - 4); k <= i; k++) if ([0,1,2,3,4].every(d => missed.has(k + d))) stop = true;
+      }
+    };
+    Promise.all([0, 1, 2, 3].map(worker)).then(() => {
+      const codes = [...found].sort((a, b) => a - b).map(i => 'SOUL-' + String(i).padStart(3, '0'));
+      if (codes.length > this.state.soulList.length) this.setState({ soulList: codes });
+    });
+  }
+
   componentDidMount() {
+    this.syncHand();
     this.setState({ soulCount: this.props.defaultSoulCount ?? 10 });
     try {
       const raw = localStorage.getItem(CACHE_KEY);
@@ -1024,7 +1052,7 @@ class Component extends DCLogic {
     if (el && el.tagName === 'IMG' && el.src !== BLANK_PX) el.src = BLANK_PX;
   };
   onResize = () => { if (Math.abs(window.innerWidth - this.state.vw) > 8) this.setState({ vw: window.innerWidth }); };
-  componentWillUnmount() { clearTimeout(this.dlT); clearTimeout(this.celT); clearTimeout(this.holdT); clearTimeout(this.outT); clearTimeout(this.openT); clearTimeout(this.liftT); if (this.timer) clearInterval(this.timer); if (this.iq) clearInterval(this.iq); if (this.raf) cancelAnimationFrame(this.raf); clearTimeout(this.copyT); window.removeEventListener('resize', this.onResize); document.removeEventListener('dragstart', this.noDrag); document.removeEventListener('error', this.imgFail, true); }
+  componentWillUnmount() { this.hand && this.hand.stop(); this.handEl = null; clearTimeout(this.dlT); clearTimeout(this.celT); clearTimeout(this.holdT); clearTimeout(this.outT); clearTimeout(this.openT); clearTimeout(this.liftT); if (this.timer) clearInterval(this.timer); if (this.iq) clearInterval(this.iq); if (this.raf) cancelAnimationFrame(this.raf); clearTimeout(this.copyT); window.removeEventListener('resize', this.onResize); document.removeEventListener('dragstart', this.noDrag); document.removeEventListener('error', this.imgFail, true); }
 
   // CARDS is the demo catalogue the pack ripper pulls from; a real imported deck
   // replaces it for the deck-import path only.
@@ -1935,8 +1963,7 @@ class Component extends DCLogic {
       gauge: this.gauge,
       inputVal: s.input,
       onInput: e => this.setState({ input: e.target.value, error: null, notice: null }),
-      // A single-line input strips newlines from a paste, so a whole deck list would collapse
-      // to one line. Catch a multi-line paste first and import it as a list.
+      // A pasted multi-line list imports at once, the same way a dropped file does.
       onPaste: e => {
         const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
         if (!/\r?\n/.test(text.trim())) return;
@@ -1945,7 +1972,7 @@ class Component extends DCLogic {
         this.setState({ input: 'Pasted list \u2014 ' + n + ' lines', error: null, notice: null });
         this.importText(text, null, 'pasted list');
       },
-      onKey: e => { if (e.key === 'Enter') this.detect(); },
+      onKey: e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.detect(); } },
       submit: this.detect,
       onDragOver: e => { e.preventDefault(); if (!s.dropHot) this.setState({ dropHot: true }); },
       onDragLeave: () => this.setState({ dropHot: false }),
@@ -2013,7 +2040,7 @@ class Component extends DCLogic {
         ? 'No card in the snapshot matches \u201c' + s.cardQ.trim() + '\u201d. Try part of a name \u2014 Elizabee, Katress \u2014 or a code like BP01-053.'
         : 'Loading the card list\u2026',
       submitLabel: s.busy === 'profile' ? 'Reading\u2026' : s.busy ? 'Loading\u2026' : 'Load',
-      submitStyle: "padding:0 34px;border-radius:16px;border:0;background:" + (s.busy ? 'rgba(169,171,238,.45)' : '#a9abee')
+      submitStyle: "height:58px;padding:0 34px;border-radius:16px;border:0;background:" + (s.busy ? 'rgba(169,171,238,.45)' : '#a9abee')
         + ";color:#1a2038;font:600 15px/1 'Figtree',sans-serif;cursor:" + (s.busy ? 'progress' : 'pointer')
         + ';transition:all .15s;white-space:nowrap',
       error: !!s.error,
@@ -2056,16 +2083,30 @@ class Component extends DCLogic {
       deckSource: s.fromPulls ? s.packCount + (s.packCount === 1 ? ' pack ripped' : ' packs ripped') : s.deckSource || s.input || 'deck list',
       cacheLabel: cached ? cached + (cached === 1 ? ' card image cached today' : ' card images cached today') : 'loading art gently \u00b7 a few at a time',
       allBase: () => this.setState({ variants: {} }),
+      // Prettiest printing per card. Own order, not rankOf: RANK is pack-stack order and puts TD/TSR/TSP last, but TSP/TSR are the nicest trial-deck prints and TD the plainest. Unknown rarities rank after all; strict < keeps the earlier on a tie. Pull rows are keyed by printing, so nothing to upgrade there.
+      allBest: () => {
+        if (s.fromPulls) return;
+        const variants = {};
+        this.cards().forEach(c => {
+          if (c.prints.length < 2) return;
+          let best = c.prints[0];
+          const BEST_ART = ['SSS','SSP','TSP','OSR','SP','SR','TSR','RR','R','U','C','TD'];
+          const br = x => { const i = BEST_ART.indexOf(x[1]); return i < 0 ? BEST_ART.length : i; };
+          c.prints.forEach(p => { if (br(p) < br(best)) best = p; });
+          if (best[0] !== c.prints[0][0]) variants[c.code] = best[0];
+        });
+        this.setState({ variants });
+      },
       cards: rows,
       reviewNextNote: this.noSoul(s) ? 'Nothing is generated yet. Next: the card back.' : 'Nothing is generated yet. Next: soul deck, then the card back.',
       confirmReview: () => this.noSoul(s)
         ? this.setState({ step: 3 }, () => this.reveal('[data-rp="back"]'))
-        : this.setState({ step: 2 }, () => this.reveal('[data-rp="soul"]')),
+        : this.setState({ step: 2 }, () => { this.probeSouls(); this.reveal('[data-rp="soul"]'); }),
 
       showSoul: s.stage === 'deck' && s.step >= 2 && !this.noSoul(s),
       soulStepNo: '03',
       atSoul: s.step === 2,
-      souls: SOULS.map((code, i) => ({
+      souls: s.soulList.map((code, i) => ({
         code: 'ART ' + (i + 1), src: this.img(code), on: s.soulCode === code,
         pick: () => this.setState({ soulCode: code, soulSkipped: false }),
         style: 'position:relative;width:96px;height:134px;flex:none;border-radius:11px;overflow:hidden;cursor:pointer;padding:0;background:linear-gradient(150deg,#2b1830,#191340);transition:all .15s;border:' + (s.soulCode === code && !s.soulSkipped ? '2px solid #c2a3e2;transform:translateY(-3px)' : '1px solid rgba(255,255,255,.12)')
