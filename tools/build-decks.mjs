@@ -17,6 +17,8 @@ const DATA = path.join(import.meta.dirname, '..', 'data');
 const DECKS = [
   { id: 'td01', file: 'td01-red-blue.csv', set: 'TD01', name: 'Trial Deck — Red / Blue' },
   { id: 'td02', file: 'td02-green-purple.csv', set: 'TD02', name: 'Trial Deck — Green / Purple' },
+  { id: 'td03', file: 'td03-red-green.csv', set: 'TD03', name: 'Trial Deck — Red / Green' },
+  { id: 'td04', file: 'td04-blue-purple.csv', set: 'TD04', name: 'Trial Deck — Blue / Purple' },
 ];
 
 // Every pool snapshot we have, so a deck listing a BP01 card still gets its rarity.

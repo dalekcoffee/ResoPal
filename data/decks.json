@@ -5,7 +5,7 @@
       "id": "td01",
       "set": "TD01",
       "name": "Trial Deck — Red / Blue",
-      "total": 48,
+      "total": 50,
       "cards": [
         {
           "n": 2,
@@ -32,7 +32,7 @@
           "rarity": "TD"
         },
         {
-          "n": 2,
+          "n": 3,
           "code": "TD01-005",
           "name": "Arsox – Burning Spoils",
           "rarity": "TD"
@@ -80,7 +80,7 @@
           "rarity": "TD"
         },
         {
-          "n": 2,
+          "n": 3,
           "code": "TD01-013",
           "name": "Jolthog Cryst – Stoic Yet Innocent",
           "rarity": "TD"
@@ -301,6 +301,286 @@
           "n": 2,
           "code": "TD02-024",
           "name": "Chikipi – My First Pal",
+          "rarity": "TD"
+        }
+      ]
+    },
+    "td03": {
+      "id": "td03",
+      "set": "TD03",
+      "name": "Trial Deck — Red / Green",
+      "total": 50,
+      "cards": [
+        {
+          "n": 3,
+          "code": "TD03-001",
+          "name": "Kitsun – Determination Ablaze",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-002",
+          "name": "Rooby – Brave Sparks",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-003",
+          "name": "Sparkit – Zapping Static",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD03-004",
+          "name": "Kitsun – Delicate Flicker",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD03-005",
+          "name": "Kitsun – First to Strike",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-006",
+          "name": "Dinossom Lux – Like a Thunderbolt",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-007",
+          "name": "Suzaku – Inferno Manifest",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-008",
+          "name": "Weapon Assembly Line",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-009",
+          "name": "Handgun",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-010",
+          "name": "Flare Storm",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-011",
+          "name": "Petallia – Boundless Grace",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-012",
+          "name": "Tanzee – Max Efficiency",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-013",
+          "name": "Rushoar – Charge First, Ask Later",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD03-014",
+          "name": "Gorirat Terra – All-Out Punch",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD03-015",
+          "name": "Petallia – Dew-Kissed Splendor",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD03-016",
+          "name": "Petallia – Newborn Life",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-017",
+          "name": "Vaelet – Spirit of Purification",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-018",
+          "name": "Egg Incubator",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-019",
+          "name": "Bat",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-020",
+          "name": "Seed Mine",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-021",
+          "name": "Direhowl – Pack Hunting",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD03-022",
+          "name": "Galeclaw – Grasping Talons",
+          "rarity": "TD"
+        }
+      ]
+    },
+    "td04": {
+      "id": "td04",
+      "set": "TD04",
+      "name": "Trial Deck — Blue / Purple",
+      "total": 50,
+      "cards": [
+        {
+          "n": 3,
+          "code": "TD04-001",
+          "name": "Pengullet – Invincible Payload?",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-002",
+          "name": "Mau Cryst – The More the Merrier",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-003",
+          "name": "Fuack – Brace for Impact",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD04-004",
+          "name": "Pengullet – Hope Handed Down",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD04-005",
+          "name": "Pengullet – Sharp Ice Strike",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-006",
+          "name": "Vanwyrm Cryst – Tailwind of Triumph",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-007",
+          "name": "Jormuntide – Sweeping Deluge",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-008",
+          "name": "Cooler Box",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-009",
+          "name": "Defense Pendant",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-010",
+          "name": "Freeze Wall",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-011",
+          "name": "Lyleen Noct – Emblem of Moonlight",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-012",
+          "name": "Nox – Secretly Affectionate",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD04-013",
+          "name": "Depresso – Heavily Caffeinated",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-014",
+          "name": "Mau – Tail of Prosperity",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD04-015",
+          "name": "Lyleen Noct – Insolence Unforgiven",
+          "rarity": "TD"
+        },
+        {
+          "n": 3,
+          "code": "TD04-016",
+          "name": "Lyleen Noct – Effortless Elegance",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-017",
+          "name": "Katress – The Shadow's Salve",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-018",
+          "name": "Large Ceiling Lamp",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-019",
+          "name": "Handheld Torch",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-020",
+          "name": "The Art of Butchery",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-021",
+          "name": "Chikipi – Tasty Offering",
+          "rarity": "TD"
+        },
+        {
+          "n": 2,
+          "code": "TD04-022",
+          "name": "Woolipop – Unbearably Sweet",
           "rarity": "TD"
         }
       ]

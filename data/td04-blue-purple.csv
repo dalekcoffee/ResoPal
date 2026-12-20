@@ -1,0 +1,31 @@
+# ResoPal starter deck - Trial Deck TD04 "Eternal Ascent Blue / Purple"
+#
+# Codes, names and quantities come from the official trial-deck list supplied by
+# the owner on 2026-12-20: 22 unique, 50 cards. The snapshots in data/pool-*.json
+# do not cover TD04, so the site resolves these codes through the relay's
+# /api/resolve.
+#
+# Palify-compatible import format: quantity,code,name
+quantity,code,name
+3,TD04-001,Pengullet – Invincible Payload?
+2,TD04-002,Mau Cryst – The More the Merrier
+2,TD04-003,Fuack – Brace for Impact
+3,TD04-004,Pengullet – Hope Handed Down
+3,TD04-005,Pengullet – Sharp Ice Strike
+2,TD04-006,Vanwyrm Cryst – Tailwind of Triumph
+2,TD04-007,Jormuntide – Sweeping Deluge
+2,TD04-008,Cooler Box
+2,TD04-009,Defense Pendant
+2,TD04-010,Freeze Wall
+2,TD04-011,Lyleen Noct – Emblem of Moonlight
+2,TD04-012,Nox – Secretly Affectionate
+3,TD04-013,Depresso – Heavily Caffeinated
+2,TD04-014,Mau – Tail of Prosperity
+3,TD04-015,Lyleen Noct – Insolence Unforgiven
+3,TD04-016,Lyleen Noct – Effortless Elegance
+2,TD04-017,Katress – The Shadow's Salve
+2,TD04-018,Large Ceiling Lamp
+2,TD04-019,Handheld Torch
+2,TD04-020,The Art of Butchery
+2,TD04-021,Chikipi – Tasty Offering
+2,TD04-022,Woolipop – Unbearably Sweet

@@ -1,0 +1,31 @@
+# ResoPal starter deck - Trial Deck TD03 "Eternal Ascent Red / Green"
+#
+# Codes, names and quantities come from the official trial-deck list supplied by
+# the owner on 2026-12-20: 22 unique, 50 cards. The snapshots in data/pool-*.json
+# do not cover TD03, so the site resolves these codes through the relay's
+# /api/resolve.
+#
+# Palify-compatible import format: quantity,code,name
+quantity,code,name
+3,TD03-001,Kitsun – Determination Ablaze
+2,TD03-002,Rooby – Brave Sparks
+2,TD03-003,Sparkit – Zapping Static
+3,TD03-004,Kitsun – Delicate Flicker
+3,TD03-005,Kitsun – First to Strike
+2,TD03-006,Dinossom Lux – Like a Thunderbolt
+2,TD03-007,Suzaku – Inferno Manifest
+2,TD03-008,Weapon Assembly Line
+2,TD03-009,Handgun
+2,TD03-010,Flare Storm
+2,TD03-011,Petallia – Boundless Grace
+2,TD03-012,Tanzee – Max Efficiency
+2,TD03-013,Rushoar – Charge First, Ask Later
+3,TD03-014,Gorirat Terra – All-Out Punch
+3,TD03-015,Petallia – Dew-Kissed Splendor
+3,TD03-016,Petallia – Newborn Life
+2,TD03-017,Vaelet – Spirit of Purification
+2,TD03-018,Egg Incubator
+2,TD03-019,Bat
+2,TD03-020,Seed Mine
+2,TD03-021,Direhowl – Pack Hunting
+2,TD03-022,Galeclaw – Grasping Talons

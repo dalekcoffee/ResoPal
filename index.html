@@ -245,7 +245,7 @@
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.022);border:1px solid rgba(150,170,230,.12)">
           <div style="font:600 13.5px/1.4 'Figtree',sans-serif;color:#dbe2f5;margin-right:6px;white-space:nowrap">Don&rsquo;t have a deck?</div>
-          <sc-for list="{{ starters }}" as="st" hint-placeholder-count="2">
+          <sc-for list="{{ starters }}" as="st" hint-placeholder-count="4">
             <button type="button" onClick="{{ st.load }}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(150,170,230,.18);background:rgba(255,255,255,.035);cursor:pointer;transition:all .15s;white-space:nowrap" style-hover="border-color:rgba(160,162,220,.5);background:rgba(160,162,220,.1)">
               <span style="display:flex;gap:3px">
                 <span style="{{ st.dotA }}"></span>
@@ -1066,10 +1066,11 @@ class Component extends DCLogic {
   proxyArt(code) { return ART_PROXY ? ART_PROXY.replace(/\/$/, '') + '/img/' + code + '?w=1024' : null; }
 
   async loadStarter(set, name) {
-    const file = set === 'TD01' ? 'data/td01-red-blue.csv' : 'data/td02-green-purple.csv';
+    const file = { TD01: 'data/td01-red-blue.csv', TD02: 'data/td02-green-purple.csv', TD03: 'data/td03-red-green.csv', TD04: 'data/td04-blue-purple.csv' }[set];
     try {
       const [{ parseDeckList }] = await Promise.all([import('./web/decklist.js'), this.catalogue()]);
       const { deck } = parseDeckList(await (await fetch(file)).text());
+      await this.resolveUnknown(deck);
       this.setDeck(deck, name, file.replace('data/', ''));
     } catch (e) { this.importFailed('The trial deck list would not load (' + (e && e.message) + ').'); }
   }
@@ -2069,7 +2070,9 @@ class Component extends DCLogic {
       deckName: s.deckLabel,
       starters: [
         { label: 'Trial deck \u2014 Red / Blue', set: 'TD01', a: '#dd9c9c', b: '#9dc2dd', name: 'Dawn of Palpagos \u2014 Red / Blue' },
-        { label: 'Trial deck \u2014 Green / Purple', set: 'TD02', a: '#a3ccae', b: '#c2a3e2', name: 'Dawn of Palpagos \u2014 Green / Purple' }
+        { label: 'Trial deck \u2014 Green / Purple', set: 'TD02', a: '#a3ccae', b: '#c2a3e2', name: 'Dawn of Palpagos \u2014 Green / Purple' },
+        { label: 'Trial deck \u2014 Red / Green', set: 'TD03', a: '#dd9c9c', b: '#a3ccae', name: 'Eternal Ascent \u2014 Red / Green' },
+        { label: 'Trial deck \u2014 Blue / Purple', set: 'TD04', a: '#9dc2dd', b: '#c2a3e2', name: 'Eternal Ascent \u2014 Blue / Purple' }
       ].map(st => ({
         label: st.label, set: st.set,
         dotA: 'width:8px;height:8px;border-radius:50%;background:' + st.a,
