@@ -1,0 +1,4 @@
+{
+  "$comment": "Cache-buster for the Cloudflare Worker. The Worker caches data/*.json for months, keyed by this number (?v=N). Bump v by one and push to make every Worker location re-fetch the data files within about 5 minutes. Do this after changing pack-weights.json, a pool, or decks.json.",
+  "v": 1
+}
