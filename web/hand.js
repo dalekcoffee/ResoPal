@@ -1,32 +1,52 @@
 // The hero's "hand of cards": three Palify cards fanned like a held hand. Every few seconds a new
 // card is drawn in on the right, the others shift one slot left, and the leftmost drops away.
 //
-// Why the pool is what it is: only the showiest printings (SSS/SSP/OSR/SP/SR/TSP/TSR) are used, and
-// any card listed in a snapshot's `landscape` array is skipped - sideways art would be cropped on a
-// portrait card. Codes come only from the committed data/pool-*.json snapshots, never typed here.
+// Why the pool is what it is: every card from every set below, but only its TOP printing (BEST_ART
+// order, the same rule as the review screen's "Best artwork" button). Any card whose best printing
+// is listed in a snapshot's `landscape` array is skipped - sideways art would be cropped on a portrait
+// card. Codes come only from the committed data/pool-*.json snapshots, never typed here.
 //
 // The host element must have NO template children: the page renders through React, which leaves
 // imperatively appended children alone only inside an element it renders empty.
-const SETS = ['bp01', 'td01', 'td02'];
-const PRETTY = ['SSS', 'SSP', 'OSR', 'SP', 'SR', 'TSP', 'TSR'];
+// Add new sets here. A set with no data/pool-<set>.json yet (404 / bad JSON) is skipped silently.
+const SETS = ['bp01', 'bp02', 'td01', 'td02', 'td03', 'td04'];
+// Best-first. index.html's allBest uses the same order and the two must stay in step.
+export const BEST_ART = ['SSS', 'SSP', 'TSP', 'SP', 'OSR', 'SR', 'TSR', 'RR', 'R', 'U', 'C', 'TD'];
 const SLOTS = [-16, 0, 16];           // fan rotation per slot, left to right
 const PIVOT = '50% 165%';             // grip point well below the cards
 const EASE = 'cubic-bezier(.2,.7,.3,1)';
 const MS = 1100, PAUSE = 5000;
 
+// One entry per base card: the code of its best printing. Ties keep the earlier, and the base
+// (non-variant) printing is listed first so it wins them. Unknown rarities (PR/S promos) rank last.
+export function bestPerBase(d) {
+  const side = new Set(d.landscape || []);
+  const rank = r => { const i = BEST_ART.indexOf(r); return i < 0 ? BEST_ART.length : i; };
+  const groups = new Map();
+  for (const [rarity, list] of Object.entries(d.byRarity || {})) for (const c of list) {
+    if (!groups.has(c.base)) groups.set(c.base, []);
+    groups.get(c.base).push({ code: c.code, base: c.base, variant: !!c.variant, rarity });
+  }
+  const out = [];
+  for (const [base, ps] of groups) {
+    ps.sort((x, y) => x.variant - y.variant);
+    let best = ps[0];
+    for (const p of ps) if (rank(p.rarity) < rank(best.rarity)) best = p;
+    if (side.has(best.code) || side.has(base)) continue;
+    out.push(best.code);
+  }
+  return out;
+}
+
 async function loadPool() {
-  const pretty = new Set(), all = new Set();
+  const all = [];
   await Promise.all(SETS.map(async s => {
     try {
-      const d = await (await fetch(`data/pool-${s}.json`)).json();
-      const side = new Set(d.landscape || []);
-      for (const [rarity, list] of Object.entries(d.byRarity || {})) for (const c of list) {
-        if (side.has(c.code) || side.has(c.base)) continue;
-        all.add(c.code); if (PRETTY.includes(rarity)) pretty.add(c.code);
-      }
+      const r = await fetch(`data/pool-${s}.json`);
+      if (r.ok) all.push(...bestPerBase(await r.json()));
     } catch (e) { /* a missing snapshot just shrinks the pool */ }
   }));
-  return [...(pretty.size ? pretty : all)];
+  return all;
 }
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }

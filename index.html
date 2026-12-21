@@ -893,7 +893,7 @@ const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
 // the proxy in docs/WORKER.md exists to solve. Point this at the deployed Worker and
 // every deck bakes; leave it empty and only the art committed under data/art/ works.
 // Bump on every commit that changes the site (YYYY.MM.DD.N).
-const SITE_VERSION = '2026.12.20.3';
+const SITE_VERSION = '2026.12.21.2';
 const ART_PROXY = 'https://resopal-proxy.dalek.workers.dev';
 const RARITY_HUE = {C:'#9aa6c8', U:'#a4d4ba', R:'#a3cfd8', RR:'#c2a3e2', SR:'#e3c893', OSR:'#e0b393', SP:'#dfa2ab', SSP:'#e5a8c0'};
 const CACHE_KEY = 'resopal.demo.imgcache.v1';
@@ -1151,7 +1151,7 @@ class Component extends DCLogic {
   // import paths race for it.
   catalogue() {
     if (this.catP) return this.catP;
-    this.catP = Promise.all(['bp01', 'td01', 'td02'].map(set =>
+    this.catP = Promise.all(['bp01', 'bp02', 'td01', 'td02', 'td03', 'td04'].map(set =>
       fetch('data/pool-' + set + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null)
     )).then(files => {
       const byBase = {}, byPrint = {};
@@ -2163,14 +2163,14 @@ class Component extends DCLogic {
       deckSource: s.fromPulls ? s.packCount + (s.packCount === 1 ? ' pack ripped' : ' packs ripped') : s.deckSource || s.input || 'deck list',
       cacheLabel: cached ? cached + (cached === 1 ? ' card image cached today' : ' card images cached today') : 'loading art gently \u00b7 a few at a time',
       allBase: () => this.setState({ variants: {} }),
-      // Prettiest printing per card. Own order, not rankOf: RANK is pack-stack order and puts TD/TSR/TSP last, but TSP/TSR are the nicest trial-deck prints and TD the plainest. Unknown rarities rank after all; strict < keeps the earlier on a tie. Pull rows are keyed by printing, so nothing to upgrade there.
+      // Prettiest printing per card (SP outranks OSR). Own order, not rankOf: RANK is pack-stack order and puts TD/TSR/TSP last, but TSP/TSR are the nicest trial-deck prints and TD the plainest. Unknown rarities rank after all; strict < keeps the earlier on a tie. Pull rows are keyed by printing, so nothing to upgrade there.
       allBest: () => {
         if (s.fromPulls) return;
         const variants = {};
         this.cards().forEach(c => {
           if (c.prints.length < 2) return;
           let best = c.prints[0];
-          const BEST_ART = ['SSS','SSP','TSP','OSR','SP','SR','TSR','RR','R','U','C','TD'];
+          const BEST_ART = ['SSS','SSP','TSP','SP','OSR','SR','TSR','RR','R','U','C','TD']; // same order as web/hand.js BEST_ART
           const br = x => { const i = BEST_ART.indexOf(x[1]); return i < 0 ? BEST_ART.length : i; };
           c.prints.forEach(p => { if (br(p) < br(best)) best = p; });
           if (best[0] !== c.prints[0][0]) variants[c.code] = best[0];
