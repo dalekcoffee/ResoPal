@@ -747,10 +747,6 @@
                 </sc-if>
               </div>
 
-              <sc-if value="{{ hasSoul }}" hint-placeholder-val="{{ false }}">
-                <button type="button" onClick="{{ generateBoth }}" style="{{ bothBtnStyle }}">{{ bothBtnLabel }}</button>
-              </sc-if>
-
               <sc-if value="{{ staleExport }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:13px 16px;border-radius:14px;border:1px solid rgba(227,200,147,.4);background:rgba(227,200,147,.08)">
                   <div style="width:22px;height:22px;border-radius:8px;background:rgba(227,200,147,.18);color:#e3c893;font:700 11px/22px 'JetBrains Mono',monospace;text-align:center;flex:none">!</div>
@@ -893,7 +889,7 @@ const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
 // the proxy in docs/WORKER.md exists to solve. Point this at the deployed Worker and
 // every deck bakes; leave it empty and only the art committed under data/art/ works.
 // Bump on every commit that changes the site (YYYY.MM.DD.N).
-const SITE_VERSION = '2026.12.21.2';
+const SITE_VERSION = '2026.12.21.3';
 const ART_PROXY = 'https://resopal-proxy.dalek.workers.dev';
 const RARITY_HUE = {C:'#9aa6c8', U:'#a4d4ba', R:'#a3cfd8', RR:'#c2a3e2', SR:'#e3c893', OSR:'#e0b393', SP:'#dfa2ab', SSP:'#e5a8c0'};
 const CACHE_KEY = 'resopal.demo.imgcache.v1';
@@ -2265,11 +2261,6 @@ class Component extends DCLogic {
       soulBtnStyle: btn('rgba(194,163,226,.18)', '#e2d4f5', 'rgba(194,163,226,.5)'),
       generateSoul: () => this.startGen('soul'),
       siteVersion: SITE_VERSION,
-      generateBoth: () => this.startGen('both'),
-      bothBtnLabel: s.ready && s.genKind === 'both' ? (s.pendingSave > 0 ? 'Download soul deck \u2193' : 'Download both again \u2193') : s.gen && !s.gen.failed && s.genKind === 'both' ? 'Building\u2026' : 'Generate and download both',
-      bothBtnStyle: 'width:100%;margin-top:11px;padding:15px;border-radius:16px;border:0;cursor:pointer;transition:all .15s;white-space:nowrap;' + (s.ready && s.genKind === 'both'
-        ? "background:#a9dcc2;color:#08251a;font:600 14.5px/1 'Figtree',sans-serif"
-        : "background:#a9abee;color:#1a2038;font:600 14.5px/1 'Figtree',sans-serif"),
 
       sheetSize: '2.5 MB',
       downloadSheet: () => this.startGen('sheet'),
@@ -2314,8 +2305,8 @@ class Component extends DCLogic {
       barBorder: failed ? 'rgba(216,162,171,.45)' : s.ready ? 'rgba(164,212,186,.4)' : 'rgba(160,162,220,.4)',
       barIconBg: failed ? 'rgba(216,162,171,.14)' : s.ready ? 'rgba(164,212,186,.14)' : 'rgba(160,162,220,.14)',
       barIcon: failed ? '429' : s.ready ? '\u2713' : Math.min(99, Math.round(pct)) + '',
-      barTitle: failed ? (s.genError || 'Palify is rate-limiting us') : s.ready ? (s.genKind === 'sheet' ? 'Card sheet ready' : s.genKind === 'back' ? 'Card back ready' : s.genKind === 'soul' ? 'Soul deck ready' : s.genKind === 'both' ? 'Both decks ready' : 'Deck ready') : ['Reading the deck', 'Fetching card images', 'Composing the sheet', 'Packing the deck'][phase],
-      barDetail: failed ? 'The export could not be built'  : s.ready ? (s.genKind === 'soul' ? slug + '-Soul.resonitepackage' + (s.sizeSoul ? ' \u00b7 ' + s.sizeSoul : '') : s.genKind === 'sheet' ? 'front.webp \u00b7 8192\u00b2' : s.genKind === 'back' ? 'back.webp \u00b7 1024\u00d71463' : s.genKind === 'both' ? (s.pendingSave > 0 ? 'main deck downloaded \u00b7 click again for the soul deck' : 'main + soul \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : slug + '.resonitepackage \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : phase === 1 ? imgDone + ' of ' + imgTotal + ' card images' : phase === 2 ? '8192 \u00d7 8192 \u00b7 10 \u00d7 7 grid' : phase === 3 ? 'patching template, trimming to ' + total + ' cards' : 'palify.org',
+      barTitle: failed ? (s.genError || 'Palify is rate-limiting us') : s.ready ? (s.genKind === 'sheet' ? 'Card sheet ready' : s.genKind === 'back' ? 'Card back ready' : s.genKind === 'soul' ? 'Soul deck ready' : 'Deck ready') : ['Reading the deck', 'Fetching card images', 'Composing the sheet', 'Packing the deck'][phase],
+      barDetail: failed ? 'The export could not be built'  : s.ready ? (s.genKind === 'soul' ? slug + '-Soul.resonitepackage' + (s.sizeSoul ? ' \u00b7 ' + s.sizeSoul : '') : s.genKind === 'sheet' ? 'front.webp \u00b7 8192\u00b2' : s.genKind === 'back' ? 'back.webp \u00b7 1024\u00d71463' : slug + '.resonitepackage \u00b7 ' + (s.outSize ? (s.outSize / 1048576).toFixed(2) + ' MB' : '')) : phase === 1 ? imgDone + ' of ' + imgTotal + ' card images' : phase === 2 ? '8192 \u00d7 8192 \u00b7 10 \u00d7 7 grid' : phase === 3 ? 'patching template, trimming to ' + total + ' cards' : 'palify.org',
       barNote: failed ? 'We back off rather than hammer their servers. Wait a minute and retry \u2014 or skip the network entirely and drop your Palify export file in.' : s.ready ? 'Drag the file into Resonite. Both credits travel inside the deck object.' : cached ? 'Deliberately slow \u2014 we fetch a few at a time to be kind to Palify. ' + cached + ' already cached from today, so those are free.' : 'Deliberately slow \u2014 we fetch a few images at a time to be kind to Palify\u2019s servers.',
       barActions: failed
         ? [
