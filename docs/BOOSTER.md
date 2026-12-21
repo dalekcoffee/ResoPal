@@ -212,14 +212,7 @@ P0–P2 is the honest milestone: a real randomized pack you can hold. P3 and P4 
 - **Multi-pack.** `/api/pull?packs=12` works and returns a box. Nothing in-world consumes it yet —
   the spawner reads exactly seven lines.
 
-## Adding BP02
+## Adding a set
 
-Data, not code:
-
-1. `node tools/fetch-pool.mjs set=BP02` → `data/pool-bp02.json`
-2. Add a `BP02` entry to `data/pack-weights.json` (slots, hit odds, `packSize`)
-3. Add `BP02: poolBP02` to `POOLS` in `worker/src/index.js`
-4. `SET=BP02 npm run build` in `booster/`
-
-The site reads its set from one constant and its label from the weights file, so the ripper picks
-up the name and the `BP01`/`BP02` badge on its own.
+See `docs/ADDING-A-SET.md`: `node tools/add-set.mjs set=BP03` (or the **Add a set** workflow).
+A set is data only; the Worker and the site pick it up with no code change.

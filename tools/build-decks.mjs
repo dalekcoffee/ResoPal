@@ -12,14 +12,15 @@
 //   node tools/build-decks.mjs
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { buildRegistry } from './sets-lib.mjs';
 
 const DATA = path.join(import.meta.dirname, '..', 'data');
-const DECKS = [
-  { id: 'td01', file: 'td01-red-blue.csv', set: 'TD01', name: 'Trial Deck — Red / Blue' },
-  { id: 'td02', file: 'td02-green-purple.csv', set: 'TD02', name: 'Trial Deck — Green / Purple' },
-  { id: 'td03', file: 'td03-red-green.csv', set: 'TD03', name: 'Trial Deck — Red / Green' },
-  { id: 'td04', file: 'td04-blue-purple.csv', set: 'TD04', name: 'Trial Deck — Blue / Purple' },
-];
+// Which decks exist is read from the committed files (tools/sets-lib.mjs): every trial-deck
+// pool that has a data/<set>-*.csv beside it. Adding TD05 is a pool + a CSV, not an edit here.
+const DECKS = (await buildRegistry()).filter(s => s.kind === 'td' && s.csv).map(s => ({
+  id: s.code.toLowerCase(), file: s.csv, set: s.code,
+  name: 'Trial Deck \u2014 ' + s.colors.join(' / '),
+}));
 
 // Every pool snapshot we have, so a deck listing a BP01 card still gets its rarity.
 const rarityOf = new Map();
