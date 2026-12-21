@@ -1,0 +1,429 @@
+{
+  "$comment": "Pull pool for TD04, snapshotted from Palify. Regenerate with tools/fetch-pool.mjs - never hand-edit card codes.",
+  "set": "TD04",
+  "name": "Eternal Ascent Blue・Purple",
+  "source": "https://palify.org/api/cards?set=TD04",
+  "fetched": "2026-12-21",
+  "cards": 32,
+  "landscape": [
+    "TD04-008",
+    "TD04-018"
+  ],
+  "byRarity": {
+    "TD": [
+      {
+        "code": "SOUL-035",
+        "base": "SOUL-035",
+        "variant": false
+      },
+      {
+        "code": "SOUL-036",
+        "base": "SOUL-036",
+        "variant": false
+      },
+      {
+        "code": "SOUL-037",
+        "base": "SOUL-037",
+        "variant": false
+      },
+      {
+        "code": "SOUL-038",
+        "base": "SOUL-038",
+        "variant": false
+      },
+      {
+        "code": "SOUL-039",
+        "base": "SOUL-039",
+        "variant": false
+      },
+      {
+        "code": "SOUL-040",
+        "base": "SOUL-040",
+        "variant": false
+      },
+      {
+        "code": "SOUL-041",
+        "base": "SOUL-041",
+        "variant": false
+      },
+      {
+        "code": "SOUL-042",
+        "base": "SOUL-042",
+        "variant": false
+      },
+      {
+        "code": "SOUL-043",
+        "base": "SOUL-043",
+        "variant": false
+      },
+      {
+        "code": "SOUL-044",
+        "base": "SOUL-044",
+        "variant": false
+      },
+      {
+        "code": "TD04-001",
+        "base": "TD04-001",
+        "variant": false
+      },
+      {
+        "code": "TD04-002",
+        "base": "TD04-002",
+        "variant": false
+      },
+      {
+        "code": "TD04-003",
+        "base": "TD04-003",
+        "variant": false
+      },
+      {
+        "code": "TD04-004",
+        "base": "TD04-004",
+        "variant": false
+      },
+      {
+        "code": "TD04-005",
+        "base": "TD04-005",
+        "variant": false
+      },
+      {
+        "code": "TD04-006",
+        "base": "TD04-006",
+        "variant": false
+      },
+      {
+        "code": "TD04-007",
+        "base": "TD04-007",
+        "variant": false
+      },
+      {
+        "code": "TD04-008",
+        "base": "TD04-008",
+        "variant": false
+      },
+      {
+        "code": "TD04-009",
+        "base": "TD04-009",
+        "variant": false
+      },
+      {
+        "code": "TD04-010",
+        "base": "TD04-010",
+        "variant": false
+      },
+      {
+        "code": "TD04-011",
+        "base": "TD04-011",
+        "variant": false
+      },
+      {
+        "code": "TD04-012",
+        "base": "TD04-012",
+        "variant": false
+      },
+      {
+        "code": "TD04-013",
+        "base": "TD04-013",
+        "variant": false
+      },
+      {
+        "code": "TD04-014",
+        "base": "TD04-014",
+        "variant": false
+      },
+      {
+        "code": "TD04-015",
+        "base": "TD04-015",
+        "variant": false
+      },
+      {
+        "code": "TD04-016",
+        "base": "TD04-016",
+        "variant": false
+      },
+      {
+        "code": "TD04-017",
+        "base": "TD04-017",
+        "variant": false
+      },
+      {
+        "code": "TD04-018",
+        "base": "TD04-018",
+        "variant": false
+      },
+      {
+        "code": "TD04-019",
+        "base": "TD04-019",
+        "variant": false
+      },
+      {
+        "code": "TD04-020",
+        "base": "TD04-020",
+        "variant": false
+      },
+      {
+        "code": "TD04-021",
+        "base": "TD04-021",
+        "variant": false
+      },
+      {
+        "code": "TD04-022",
+        "base": "TD04-022",
+        "variant": false
+      }
+    ],
+    "TSR": [
+      {
+        "code": "TD04-001TSR",
+        "base": "TD04-001",
+        "variant": true
+      },
+      {
+        "code": "TD04-003TSR",
+        "base": "TD04-003",
+        "variant": true
+      },
+      {
+        "code": "TD04-004TSR",
+        "base": "TD04-004",
+        "variant": true
+      },
+      {
+        "code": "TD04-005TSR",
+        "base": "TD04-005",
+        "variant": true
+      },
+      {
+        "code": "TD04-007TSR",
+        "base": "TD04-007",
+        "variant": true
+      },
+      {
+        "code": "TD04-010TSR",
+        "base": "TD04-010",
+        "variant": true
+      },
+      {
+        "code": "TD04-011TSR",
+        "base": "TD04-011",
+        "variant": true
+      },
+      {
+        "code": "TD04-012TSR",
+        "base": "TD04-012",
+        "variant": true
+      },
+      {
+        "code": "TD04-013TSR",
+        "base": "TD04-013",
+        "variant": true
+      },
+      {
+        "code": "TD04-014TSR",
+        "base": "TD04-014",
+        "variant": true
+      },
+      {
+        "code": "TD04-016TSR",
+        "base": "TD04-016",
+        "variant": true
+      },
+      {
+        "code": "TD04-017TSR",
+        "base": "TD04-017",
+        "variant": true
+      },
+      {
+        "code": "TD04-021TSR",
+        "base": "TD04-021",
+        "variant": true
+      },
+      {
+        "code": "TD04-022TSR",
+        "base": "TD04-022",
+        "variant": true
+      }
+    ],
+    "TSP": [
+      {
+        "code": "TD04-001TSP",
+        "base": "TD04-001",
+        "variant": true
+      },
+      {
+        "code": "TD04-011TSP",
+        "base": "TD04-011",
+        "variant": true
+      }
+    ],
+    "PR": [
+      {
+        "code": "PR-043",
+        "base": "TD04-013",
+        "variant": true
+      }
+    ]
+  },
+  "base": {
+    "TD04-010": {
+      "name": "Freeze Wall",
+      "color": "Blue",
+      "type": "Event"
+    },
+    "TD04-016": {
+      "name": "Lyleen Noct – Effortless Elegance",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-001": {
+      "name": "Pengullet – Invincible Payload?",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-004": {
+      "name": "Pengullet – Hope Handed Down",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-011": {
+      "name": "Lyleen Noct – Emblem of Moonlight",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-017": {
+      "name": "Katress – The Shadow's Salve",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-013": {
+      "name": "Depresso – Heavily Caffeinated",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-021": {
+      "name": "Chikipi – Tasty Offering",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "TD04-020": {
+      "name": "The Art of Butchery",
+      "color": "Purple",
+      "type": "Event"
+    },
+    "TD04-022": {
+      "name": "Woolipop – Unbearably Sweet",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "TD04-003": {
+      "name": "Fuack – Brace for Impact",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "SOUL-035": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-036": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-037": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-038": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-039": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-040": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-041": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-042": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-043": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-044": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "TD04-008": {
+      "name": "Cooler Box",
+      "color": "Blue",
+      "type": "Structure"
+    },
+    "TD04-009": {
+      "name": "Defense Pendant",
+      "color": "Blue",
+      "type": "Gear"
+    },
+    "TD04-014": {
+      "name": "Mau – Tail of Prosperity",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-018": {
+      "name": "Large Ceiling Lamp",
+      "color": "Purple",
+      "type": "Structure"
+    },
+    "TD04-019": {
+      "name": "Handheld Torch",
+      "color": "Purple",
+      "type": "Gear"
+    },
+    "TD04-002": {
+      "name": "Mau Cryst – The More the Merrier",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-005": {
+      "name": "Pengullet – Sharp Ice Strike",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-006": {
+      "name": "Vanwyrm Cryst – Tailwind of Triumph",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-007": {
+      "name": "Jormuntide – Sweeping Deluge",
+      "color": "Blue",
+      "type": "Pal"
+    },
+    "TD04-012": {
+      "name": "Nox – Secretly Affectionate",
+      "color": "Purple",
+      "type": "Pal"
+    },
+    "TD04-015": {
+      "name": "Lyleen Noct – Insolence Unforgiven",
+      "color": "Purple",
+      "type": "Pal"
+    }
+  }
+}

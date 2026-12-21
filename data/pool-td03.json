@@ -1,0 +1,422 @@
+{
+  "$comment": "Pull pool for TD03, snapshotted from Palify. Regenerate with tools/fetch-pool.mjs - never hand-edit card codes.",
+  "set": "TD03",
+  "name": "Eternal Ascent Red・Green",
+  "source": "https://palify.org/api/cards?set=TD03",
+  "fetched": "2026-12-21",
+  "cards": 32,
+  "landscape": [
+    "TD03-008",
+    "TD03-018"
+  ],
+  "byRarity": {
+    "TD": [
+      {
+        "code": "SOUL-025",
+        "base": "SOUL-025",
+        "variant": false
+      },
+      {
+        "code": "SOUL-026",
+        "base": "SOUL-026",
+        "variant": false
+      },
+      {
+        "code": "SOUL-027",
+        "base": "SOUL-027",
+        "variant": false
+      },
+      {
+        "code": "SOUL-028",
+        "base": "SOUL-028",
+        "variant": false
+      },
+      {
+        "code": "SOUL-029",
+        "base": "SOUL-029",
+        "variant": false
+      },
+      {
+        "code": "SOUL-030",
+        "base": "SOUL-030",
+        "variant": false
+      },
+      {
+        "code": "SOUL-031",
+        "base": "SOUL-031",
+        "variant": false
+      },
+      {
+        "code": "SOUL-032",
+        "base": "SOUL-032",
+        "variant": false
+      },
+      {
+        "code": "SOUL-033",
+        "base": "SOUL-033",
+        "variant": false
+      },
+      {
+        "code": "SOUL-034",
+        "base": "SOUL-034",
+        "variant": false
+      },
+      {
+        "code": "TD03-001",
+        "base": "TD03-001",
+        "variant": false
+      },
+      {
+        "code": "TD03-002",
+        "base": "TD03-002",
+        "variant": false
+      },
+      {
+        "code": "TD03-003",
+        "base": "TD03-003",
+        "variant": false
+      },
+      {
+        "code": "TD03-004",
+        "base": "TD03-004",
+        "variant": false
+      },
+      {
+        "code": "TD03-005",
+        "base": "TD03-005",
+        "variant": false
+      },
+      {
+        "code": "TD03-006",
+        "base": "TD03-006",
+        "variant": false
+      },
+      {
+        "code": "TD03-007",
+        "base": "TD03-007",
+        "variant": false
+      },
+      {
+        "code": "TD03-008",
+        "base": "TD03-008",
+        "variant": false
+      },
+      {
+        "code": "TD03-009",
+        "base": "TD03-009",
+        "variant": false
+      },
+      {
+        "code": "TD03-010",
+        "base": "TD03-010",
+        "variant": false
+      },
+      {
+        "code": "TD03-011",
+        "base": "TD03-011",
+        "variant": false
+      },
+      {
+        "code": "TD03-012",
+        "base": "TD03-012",
+        "variant": false
+      },
+      {
+        "code": "TD03-013",
+        "base": "TD03-013",
+        "variant": false
+      },
+      {
+        "code": "TD03-014",
+        "base": "TD03-014",
+        "variant": false
+      },
+      {
+        "code": "TD03-015",
+        "base": "TD03-015",
+        "variant": false
+      },
+      {
+        "code": "TD03-016",
+        "base": "TD03-016",
+        "variant": false
+      },
+      {
+        "code": "TD03-017",
+        "base": "TD03-017",
+        "variant": false
+      },
+      {
+        "code": "TD03-018",
+        "base": "TD03-018",
+        "variant": false
+      },
+      {
+        "code": "TD03-019",
+        "base": "TD03-019",
+        "variant": false
+      },
+      {
+        "code": "TD03-020",
+        "base": "TD03-020",
+        "variant": false
+      },
+      {
+        "code": "TD03-021",
+        "base": "TD03-021",
+        "variant": false
+      },
+      {
+        "code": "TD03-022",
+        "base": "TD03-022",
+        "variant": false
+      }
+    ],
+    "TSR": [
+      {
+        "code": "TD03-001TSR",
+        "base": "TD03-001",
+        "variant": true
+      },
+      {
+        "code": "TD03-003TSR",
+        "base": "TD03-003",
+        "variant": true
+      },
+      {
+        "code": "TD03-005TSR",
+        "base": "TD03-005",
+        "variant": true
+      },
+      {
+        "code": "TD03-007TSR",
+        "base": "TD03-007",
+        "variant": true
+      },
+      {
+        "code": "TD03-009TSR",
+        "base": "TD03-009",
+        "variant": true
+      },
+      {
+        "code": "TD03-010TSR",
+        "base": "TD03-010",
+        "variant": true
+      },
+      {
+        "code": "TD03-011TSR",
+        "base": "TD03-011",
+        "variant": true
+      },
+      {
+        "code": "TD03-013TSR",
+        "base": "TD03-013",
+        "variant": true
+      },
+      {
+        "code": "TD03-014TSR",
+        "base": "TD03-014",
+        "variant": true
+      },
+      {
+        "code": "TD03-016TSR",
+        "base": "TD03-016",
+        "variant": true
+      },
+      {
+        "code": "TD03-017TSR",
+        "base": "TD03-017",
+        "variant": true
+      },
+      {
+        "code": "TD03-020TSR",
+        "base": "TD03-020",
+        "variant": true
+      },
+      {
+        "code": "TD03-021TSR",
+        "base": "TD03-021",
+        "variant": true
+      },
+      {
+        "code": "TD03-022TSR",
+        "base": "TD03-022",
+        "variant": true
+      }
+    ],
+    "TSP": [
+      {
+        "code": "TD03-001TSP",
+        "base": "TD03-001",
+        "variant": true
+      },
+      {
+        "code": "TD03-011TSP",
+        "base": "TD03-011",
+        "variant": true
+      }
+    ]
+  },
+  "base": {
+    "TD03-005": {
+      "name": "Kitsun – First to Strike",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-016": {
+      "name": "Petallia – Newborn Life",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-007": {
+      "name": "Suzaku – Inferno Manifest",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-012": {
+      "name": "Tanzee – Max Efficiency",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-017": {
+      "name": "Vaelet – Spirit of Purification",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-020": {
+      "name": "Seed Mine",
+      "color": "Green",
+      "type": "Event"
+    },
+    "TD03-010": {
+      "name": "Flare Storm",
+      "color": "Red",
+      "type": "Event"
+    },
+    "TD03-001": {
+      "name": "Kitsun – Determination Ablaze",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-011": {
+      "name": "Petallia – Boundless Grace",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "SOUL-025": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-026": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-027": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-028": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-029": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-030": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-031": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-032": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-033": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "SOUL-034": {
+      "name": "Soul",
+      "color": null,
+      "type": "Soul"
+    },
+    "TD03-008": {
+      "name": "Weapon Assembly Line",
+      "color": "Red",
+      "type": "Structure"
+    },
+    "TD03-018": {
+      "name": "Egg Incubator",
+      "color": "Green",
+      "type": "Structure"
+    },
+    "TD03-021": {
+      "name": "Direhowl – Pack Hunting",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "TD03-022": {
+      "name": "Galeclaw – Grasping Talons",
+      "color": "Colorless",
+      "type": "Pal"
+    },
+    "TD03-002": {
+      "name": "Rooby – Brave Sparks",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-003": {
+      "name": "Sparkit – Zapping Static",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-004": {
+      "name": "Kitsun – Delicate Flicker",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-006": {
+      "name": "Dinossom Lux – Like a Thunderbolt",
+      "color": "Red",
+      "type": "Pal"
+    },
+    "TD03-009": {
+      "name": "Handgun",
+      "color": "Red",
+      "type": "Gear"
+    },
+    "TD03-013": {
+      "name": "Rushoar – Charge First, Ask Later",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-014": {
+      "name": "Gorirat Terra – All-Out Punch",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-015": {
+      "name": "Petallia – Dew-Kissed Splendor",
+      "color": "Green",
+      "type": "Pal"
+    },
+    "TD03-019": {
+      "name": "Bat",
+      "color": "Green",
+      "type": "Gear"
+    }
+  }
+}
